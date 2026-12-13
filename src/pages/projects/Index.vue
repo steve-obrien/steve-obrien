@@ -26,9 +26,10 @@ const cardClass = 'shadow-xl break-inside-avoid relative ring-1 ring-border mr-6
 								<span class="text-5xl font-extrabold tracking-[-0.035em] text-[oklch(0.64_0.208_29)] dark:text-[oklch(0.7_0.19_28)]">db3.ai</span>
 								<span class="text-2xl text-[oklch(0.64_0.208_29)] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 dark:text-[oklch(0.7_0.19_28)]" aria-hidden="true">↗</span>
 							</div>
-							<p class="mt-8 text-xs font-bold uppercase tracking-wider text-[oklch(0.5_0.018_258)] dark:text-[oklch(0.72_0.022_238)]">Framework <span class="mx-1" aria-hidden="true">|</span> Studio <span class="mx-1" aria-hidden="true">|</span> Cloud</p>
-							<h3 class="mt-3 text-2xl/[1.35] font-semibold tracking-[-0.052em] md:text-3xl/[1.35]">The TypeScript framework for apps with AI.</h3>
-							<p class="mt-3 mb-0 text-lg text-[oklch(0.5_0.018_258)] dark:text-[oklch(0.72_0.022_238)]">Shared foundations for data, users, permissions and AI. The roadmap adds Studio for visual app development and Cloud for publishing and hosting.</p>
+							<p class="mt-8 text-xs font-bold uppercase tracking-wider text-[oklch(0.5_0.018_258)] dark:text-[oklch(0.72_0.022_238)]">Studio <span class="mx-1" aria-hidden="true">|</span> Cloud <span class="mx-1" aria-hidden="true">|</span> Framework</p>
+							<h3 class="mt-3 text-2xl/[1.35] font-semibold tracking-[-0.052em] md:text-3xl/[1.35]">Build and deploy apps with AI.</h3>
+							<p class="mt-3 mb-0 text-lg text-[oklch(0.5_0.018_258)] dark:text-[oklch(0.72_0.022_238)]">I’m developing db3 Studio as an open-source AI app builder. db3 Cloud handles deployments, databases and backups. Run on db3’s servers, connect your cloud provider or bring your own servers.</p>
+							<p class="mt-3 mb-0 text-lg text-[oklch(0.5_0.018_258)] dark:text-[oklch(0.72_0.022_238)]">The open-source db3 Framework is available in TypeScript, with a Rust port in development and Go on the roadmap.</p>
 						</div>
 					</a>
 

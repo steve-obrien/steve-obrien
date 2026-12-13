@@ -93,9 +93,9 @@ const routes = [
 	{
 		audience: 'For developers',
 		title: 'Build on db3.ai',
-		text: 'An open-source TypeScript framework that brings models, authentication, queues, storage and AI into one runtime.',
-		cta: 'db3.ai Framework',
-		href: 'https://db3.ai/framework',
+		text: 'Build apps with AI in db3 Studio and deploy them with db3 Cloud. Use db3 servers or bring your own.',
+		cta: 'Explore db3.ai',
+		href: 'https://db3.ai',
 		planet: { color: 'oklch(0.5 0.17 285)', glow: 'oklch(0.82 0.12 300)', banded: true },
 	},
 ];
@@ -306,7 +306,7 @@ const selectedWriting = [
 							</div>
 							<div>
 								<p class="font-display text-2xl font-semibold tracking-[-0.03em]">db3.ai</p>
-								<p class="mt-2 leading-7 text-muted-foreground">Building practical AI products, a TypeScript framework and tools for creating useful software.</p>
+								<p class="mt-2 leading-7 text-muted-foreground">I’m building an AI app builder, managed cloud infrastructure and the open-source framework behind them.</p>
 							</div>
 							<div class="text-left sm:text-right">
 								<p class="font-mono text-xs uppercase tracking-[0.14em] text-nova">Building now</p>
