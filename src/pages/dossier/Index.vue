@@ -1,6 +1,5 @@
 <script setup>
 import SteveLayout from '../SteveLayout.vue';
-import meImage from '../../assets/me.jpeg';
 
 const referenceSummary = [
 	{
@@ -201,7 +200,7 @@ const musicNotes = [
 				</div>
 
 				<div class="portrait-panel" aria-label="Steve O'Brien profile summary">
-					<img :src="meImage" alt="Steve O'Brien" width="500" height="500">
+					<img src="/avatar.jpg" alt="Steve O'Brien" width="500" height="500">
 					<div class="portrait-caption">
 						<p>Steve O'Brien</p>
 						<span>Engineer, founder, builder of practical AI systems</span>

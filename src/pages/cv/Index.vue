@@ -1,5 +1,4 @@
 <script setup>
-import meImage from '../../assets/me.jpeg';
 import PrintCv from './PrintCv.vue';
 
 const highlights = [
@@ -226,7 +225,7 @@ function printCv() {
 								Engineer <span aria-hidden="true">·</span> Founder <span aria-hidden="true">·</span> CEO & CTO
 							</p>
 						</div>
-						<img :src="meImage" alt="Portrait of Steve O'Brien" class="cv-portrait h-24 w-24 shrink-0 rounded-2xl object-cover sm:h-28 sm:w-28" width="112" height="112" />
+						<img src="/avatar.jpg" alt="Portrait of Steve O'Brien" class="cv-portrait h-24 w-24 shrink-0 rounded-2xl object-cover sm:h-28 sm:w-28" width="112" height="112" />
 					</div>
 					<div class="cv-actions flex flex-wrap gap-3">
 						<button
@@ -421,7 +420,7 @@ function printCv() {
 			</section>
 		</article>
 		<PrintCv
-			:portrait="meImage"
+			portrait="/avatar.jpg"
 			:experience="experience"
 			:work="selectedWork"
 			:technical-approach="technicalApproach"

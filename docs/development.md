@@ -52,6 +52,21 @@ See `~/Sites/PORTS.md` for the shared allocation register.
 | `npm run theme-ai-server` | Run the optional AI theme service |
 | `npm run check:theme-ai` | Validate the configured AI theme endpoint |
 
+## Shared profile images
+
+Other sites can use these public URLs directly in an image element.
+
+| Image | Source file | Public URL |
+| --- | --- | --- |
+| Square portrait | `public/avatar.jpg` | [https://steve-obrien.com/avatar.jpg](https://steve-obrien.com/avatar.jpg) |
+| Handwritten name | `public/signature.svg` | [https://steve-obrien.com/signature.svg](https://steve-obrien.com/signature.svg) |
+
+Replace the file in `public/` and publish to `main` to update every site using that URL.
+Keep the same filename and format. Use a square JPEG for the portrait and a dark,
+transparent SVG with a similar aspect ratio for the signature. The homepage, CV
+and dossier use the same portrait. Browsers may display the previous version
+until their cached copy expires.
+
 ## Article publishing
 
 Articles live in:

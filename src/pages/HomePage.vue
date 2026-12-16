@@ -6,7 +6,6 @@ import OverlordCore from '../cmp/OverlordCore.vue';
 import FollowSignup from '../cmp/FollowSignup.vue';
 import RotatingHeroWord from '../cmp/RotatingHeroWord.vue';
 import { offerDescription } from './course/offer.js';
-import meImage from '../assets/me.jpeg';
 import bookCover from './projects/intelligence-book-mockup.webp';
 import domStudioCard from './projects/dom_studio_card.png';
 
@@ -342,7 +341,7 @@ const selectedWriting = [
 
 			<section class="grid gap-14 border-y border-border py-24 sm:py-32 lg:grid-cols-[1fr_1.2fr]" aria-labelledby="about-heading">
 				<div class="hud-frame relative">
-					<img :src="meImage" alt="Steve O’Brien" class="aspect-4/3 w-full rounded-[1.5rem] object-cover grayscale" />
+					<img src="/avatar.jpg" alt="Steve O’Brien" class="aspect-4/3 w-full rounded-[1.5rem] object-cover grayscale" />
 					<div class="absolute inset-0 rounded-[1.5rem] bg-linear-to-t from-nebula/25 via-transparent to-plasma/10 mix-blend-screen"></div>
 					<p class="skin-card liquid-glass absolute bottom-4 left-4 rounded-full px-3 py-1.5 text-xs font-medium text-foreground">Founder · Engineer · Author</p>
 				</div>
