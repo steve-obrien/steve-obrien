@@ -84,8 +84,10 @@ export function CompanyHistory({ company }) {
 		<div className="company-history">
 			<h2>Timeline</h2>
 			<ol>{dates}</ol>
-			<h2>Selected work</h2>
-			<ul>{projects}</ul>
+			{projects.length > 0 && <>
+				<h2>Selected work</h2>
+				<ul>{projects}</ul>
+			</>}
 		</div>
 	);
 }

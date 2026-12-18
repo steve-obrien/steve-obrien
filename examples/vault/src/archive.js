@@ -97,10 +97,7 @@ export const newIcon = {
 		['17 April 2025', 'Sale to Linebreak', registry + '/persons-with-significant-control'],
 		['January 2026', 'End of CTO role', site + '/cv'],
 	],
-	projects: [
-		{ kind: 'New Icon · Past work', title: 'Airbus Oleo Measurement App', href: 'https://newicon.net/work/airbus-oleo-measurement-app' },
-		{ kind: 'New Icon · Past work', title: 'EarSwitch', href: 'https://newicon.net/work/earswitch-software-development' },
-	],
+	projects: [],
 	related: interview.id,
 };
 export const intelligence = {

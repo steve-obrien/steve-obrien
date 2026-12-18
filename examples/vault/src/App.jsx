@@ -523,7 +523,7 @@ function normalise(text) {
 
 /**
  * Keep the main subject and its projects ahead of passing mentions in essays.
- * Match AI as a word so that searching for it does not also return “Airbus”.
+ * Match AI as a whole word to avoid finding it inside longer words.
  * @param {string} query Normalised search input, or an empty string to browse.
  * @returns {object[]} Matching entries in editorial order within each group.
  */
@@ -600,7 +600,7 @@ function Search({ dialogRef }) {
 				<p className="caption" role="status">
 					{query ? results.length + (results.length === 1 ? ' result' : ' results') : 'Browse by section'}
 				</p>
-				{results.length ? <ul>{results}</ul> : <p className="empty">Try “guitar”, “intelligence” or “Airbus”.</p>}
+				{results.length ? <ul>{results}</ul> : <p className="empty">Try “guitar”, “intelligence” or “GrowthScout”.</p>}
 			</div>
 		</dialog>
 	);

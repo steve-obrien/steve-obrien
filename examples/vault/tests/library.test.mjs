@@ -186,6 +186,7 @@ function checkCompany() {
 	assert.ok(!sections.projects.active.some(isHistory));
 	const html = renderToStaticMarkup(createElement(CompanyHistory, { company }));
 	assert.ok(html.includes('Sale to Linebreak') && html.includes('17 April 2025'));
+	assert.equal(html.includes('Selected work'), company.projects.length > 0);
 	for (const project of company.projects) assert.ok(html.includes(project.href));
 }
 
@@ -242,6 +243,8 @@ async function checkFavicon() {
 async function checkExclusions() {
 	const html = await readFile(new URL('../Steve-OBrien-Vault.html', import.meta.url), 'utf8');
 	const drafts = new URL('../writing/ai-drafts/', import.meta.url);
+	assert.ok(!/newicon\.net\/work\/(airbus-oleo-measurement-app|earswitch-software-development)/i.test(html),
+		'Omit the retired New Icon project links from the reader and search index');
 	// The author's private comparison drafts are deliberately absent from the public repository.
 	for (const name of existsSync(drafts) ? await readdir(drafts) : []) {
 		if (!name.endsWith('.md')) continue;
