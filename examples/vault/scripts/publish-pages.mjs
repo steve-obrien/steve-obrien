@@ -43,6 +43,8 @@ for (const path of paths()) {
 		throw new Error('Incomplete public document for ' + path);
 	}
 	await savePage(path, html);
+	// Keep old Now links working with a single canonical Projects page.
+	if (path === '/projects') await savePage('/now', html);
 	published.add(path);
 	if (!existing.has(path)) extra.push('\t<url><loc>https://steve-obrien.com' + path + '</loc></url>');
 }

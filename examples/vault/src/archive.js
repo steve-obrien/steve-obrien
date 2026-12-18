@@ -1,4 +1,4 @@
-import { getChildArticles, listedArticles, mantraExcerpt, workCredit, workEntries } from './library.js';
+import { getChildArticles, listedArticles, mantraExcerpt, workEntries } from './library.js';
 import { releases } from './releases.js';
 import newIconMark from './images/newicon.svg';
 import live from './images/live.jpg';
@@ -58,19 +58,19 @@ const studio = {
 };
 const growthScout = {
 	title: 'GrowthScout', logo: scout, href: 'https://growthscout.io/',
-	line: 'SEO & AI visibility · Built with db3.ai',
+	line: 'A search engine marketing expert AI',
+	credit: 'Built with db3.ai',
 };
 const flexDigital = {
 	title: 'Flex Digital', logo: flex, href: 'https://flex-digital.net/',
 	line: 'Digital marketing for construction and home improvement',
 };
-// Only the front page uses the illustrated jackets. Keep the project pages
-// and search results attached to the existing logos and product screenshots.
-export const currentWork = [
-	{ ...studio, id: 'db3', cover: db3Cover, panorama: db3Panorama },
-	{ ...growthScout, id: 'growthscout', cover: scoutCover },
-	{ ...flexDigital, id: 'flex', cover: flexCover },
-];
+// The front page leads with the platform. The project index opens the
+// GrowthScout story before linking out to the live product.
+const platform = { ...studio, id: 'db3', cover: db3Cover, panorama: db3Panorama };
+const scoutProject = { ...growthScout, id: 'growthscout', cover: scoutCover };
+const flexProject = { ...flexDigital, id: 'flex', cover: flexCover };
+export const currentWork = [platform, scoutProject, flexProject];
 
 const interview = {
 	id: 'the-game-of-people',
@@ -250,10 +250,12 @@ export const collections = [
 			},
 			{
 				id: 'growthscout',
-				kind: growthScout.line,
+				kind: growthScout.line + ' · ' + growthScout.credit,
 				title: growthScout.title,
 				logo: growthScout.logo,
 				image: visibility,
+				imageAfterText: true,
+				noteSubject: 'GrowthScout description',
 				alt: 'GrowthScout’s AI visibility report tracking mentions over time',
 				action: ['Visit GrowthScout', growthScout.href],
 				source: ['GrowthScout · AI work notes', '#work-stream?project=GrowthScout'],
@@ -273,8 +275,10 @@ export const collections = [
 	},
 	{
 		id: 'projects',
-		title: 'Other Projects',
+		title: 'Projects',
+		alias: 'Active projects Now Books',
 		cover: projects,
+		active: [{ ...scoutProject, href: '#ai/growthscout' }, platform, flexProject],
 		items: [
 			{
 				id: 'chalkboard',
@@ -286,25 +290,14 @@ export const collections = [
 				action: ['Chalkboard · AI work notes', '#work-stream?project=Chalkboard'],
 				related: 'db3',
 			},
+			{ kind: 'Built with db3.ai', title: 'AI Test Engineer', logo: db3, href: '#ai/test-engineer' },
 			{ kind: 'Past work', title: newIcon.title, logo: newIcon.logo, href: '#about/' + newIcon.id },
 			...newIcon.projects,
-			{ kind: 'Current projects', title: 'db3.ai, GrowthScout & AI Test Engineer', href: '#ai' },
 		],
 	},
 ];
 
 export const pages = [
-	{
-		id: 'now',
-		title: 'Now',
-		items: [
-			{ ...studio, ...workspace, kind: studio.line, label: 'View project' },
-			{ ...growthScout, kind: growthScout.line, href: '#ai/growthscout' },
-			{ ...flexDigital, kind: flexDigital.line },
-			bookLink,
-			{ kind: workCredit, title: 'Work stream', href: '#work-stream' },
-		],
-	},
 	{
 		id: 'about',
 		title: 'About me',
@@ -313,7 +306,7 @@ export const pages = [
 			newIcon,
 			interview,
 			{ kind: 'Music', title: 'In Extremis', href: '#music/in-extremis' },
-			{ kind: 'Now', title: 'Current projects', href: '#now' },
+			{ kind: 'Now', title: 'Active projects', href: '#projects' },
 			{ kind: 'Contact', title: 'LinkedIn', href: linkedin },
 		],
 	},
@@ -324,8 +317,7 @@ export const pages = [
 			{ ...contact, kind: 'Product & engineering', title: 'Get in touch', href: linkedin, label: 'Contact Steve on LinkedIn' },
 			{ kind: 'Experience', title: 'CV', href: site + '/cv' },
 			{ kind: 'Services', title: 'Software and AI development', href: site + '/ai-development' },
-			{ kind: 'Current work', title: 'db3.ai, GrowthScout and Flex Digital', href: '#now' },
-			{ kind: 'Examples', title: 'Selected projects', href: '#projects' },
+			{ kind: 'Current work', title: 'Active projects', href: '#projects' },
 		],
 	},
 ];

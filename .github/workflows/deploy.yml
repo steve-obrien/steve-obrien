@@ -20,6 +20,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # The previous site is built from its last live Git revision.
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -40,6 +44,9 @@ jobs:
 
       - name: Build existing pages and public assets
         run: npm run build
+
+      - name: Preserve the previous site under /site/
+        run: npm run build:previous --prefix examples/vault
 
       - name: Verify the offline reader and render the public Vault
         working-directory: examples/vault

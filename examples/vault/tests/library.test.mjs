@@ -34,7 +34,7 @@ const { collections, currentWork, pages } = await vite.ssrLoadModule('/src/archi
 const { markdown } = await vite.ssrLoadModule('/src/markdown.js');
 const { ReadingRoom, NewWriting } = await vite.ssrLoadModule('/src/ReadingRoom.jsx');
 const { Discography, CompanyHistory } = await vite.ssrLoadModule('/src/History.jsx');
-const { readRoute, Story, VaultGrid } = await vite.ssrLoadModule('/src/App.jsx');
+const { readRoute, Story, VaultGrid, ProjectIndex } = await vite.ssrLoadModule('/src/App.jsx');
 const { default: notes } = await vite.ssrLoadModule('/writing/sections.json');
 const routes = new Set(['#vault']);
 const rendered = new Map();
@@ -87,6 +87,7 @@ function checkHome() {
 	assert.ok(opening.includes('srcSet="' + currentWork[0].panorama + '"'));
 	assert.ok(marketing.includes('>Marketing</h2>'));
 	assert.ok(marketing.includes('class="cover venture growthscout"'));
+	assert.ok(marketing.includes('A search engine marketing expert AI'));
 	assert.ok(marketing.includes('Built with db3.ai'));
 	assert.ok(marketing.includes('class="cover venture flex"'));
 	assert.ok(marketing.includes('Digital marketing for construction and home improvement'));
@@ -182,10 +183,22 @@ function checkCompany() {
 	}
 	const company = sections.about.items.find(isHistory);
 	assert.ok(sections.projects.items.some(isHistory));
-	assert.ok(!sections.now.items.some(isHistory));
+	assert.ok(!sections.projects.active.some(isHistory));
 	const html = renderToStaticMarkup(createElement(CompanyHistory, { company }));
 	assert.ok(html.includes('Sale to Linebreak') && html.includes('17 April 2025'));
 	for (const project of company.projects) assert.ok(html.includes(project.href));
+}
+
+/** Keep the three current products and both books ahead of older projects. */
+function checkProjects() {
+	const [active, archive] = renderToStaticMarkup(createElement(ProjectIndex)).split('>Other projects</h2>');
+	for (const href of ['#ai/growthscout', '#ai/db3', 'https://flex-digital.net/', '#mantras', '#brains/intelligence']) {
+		assert.ok(active.includes('href="' + href + '"'), href);
+	}
+	assert.ok(active.includes('A search engine marketing expert AI') && active.includes('Built with db3.ai'));
+	assert.ok(active.includes('Building teams &amp; companies') && active.includes('Human, Artificial and Future Intelligence'));
+	assert.ok(archive.includes('#projects/chalkboard') && archive.includes('#about/new-icon'));
+	assert.equal(readRoute(new URL('https://steve-obrien.com/#now')).section.id, 'projects');
 }
 
 /** Keep collection descriptions linked to the exact source paragraph the editor updates. */
@@ -456,6 +469,7 @@ function isWork(section) {
 
 test('Published article set, lessons, examples and draft exclusion', checkArticles);
 test('Latest shows the three current projects above the full Vault gallery', checkHome);
+test('Projects lists the three active ventures and both books before past work', checkProjects);
 test('The db3 cover opens Steve’s reflection before the direct product link', checkDb3Story);
 test('The db3 cover keeps dark lettering and a red 3 in both colour schemes', checkDb3Contrast);
 test('The standalone favicon uses Steve’s avatar', checkFavicon);

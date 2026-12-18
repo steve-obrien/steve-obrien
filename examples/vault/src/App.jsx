@@ -11,17 +11,17 @@ import { collections, currentWork, newIcon, pages, site, linkedin, mailingList }
 import { library, mantraExcerpt, workSection } from './library.js';
 import { AiByline, Reflection } from './Credits.jsx';
 import { PassageText, Passage, restorePassage, SectionNote } from './Passage.jsx';
-import { ReadingRoom, NewWriting } from './ReadingRoom.jsx';
+import { Books, ReadingRoom, NewWriting } from './ReadingRoom.jsx';
 import { CompanyHistory, Discography } from './History.jsx';
 import handwrittenName from './images/steve-obrien.svg';
-import db3Wordmark from './images/db3-wordmark.svg';
 import signature from './images/sig.png';
 import notes from '../writing/sections.json';
 
 const home = { id: 'vault', title: 'The Vault' };
 const featuredMantra = mantraExcerpt('i-dont-know-is-a-superpower');
 const writing = collections.find(isWriting);
-const navigation = [home, writing, workSection, ...pages];
+const projects = collections.find(isProjects);
+const navigation = [home, projects, writing, workSection, ...pages];
 const sections = new Map();
 const entries = new Map();
 const routes = new Map();
@@ -32,6 +32,11 @@ function isWriting(section) {
 	return section.id === 'writing';
 }
 
+/** Find the same Projects shelf for the masthead, home gallery and archive. */
+function isProjects(section) {
+	return section.id === 'projects';
+}
+
 for (const section of [...collections, ...library, ...pages]) {
 	sections.set(section.id, section);
 	searchable.push({
@@ -39,6 +44,10 @@ for (const section of [...collections, ...library, ...pages]) {
 		aiCredit: section === workSection,
 		image: section.cover || section.image || section.items[0]?.image, summary: notes[section.id] || section.intro, alias: section.navTitle || section.alias,
 	});
+	for (const project of section.active || []) {
+		// Project stories already have a search result in their home collection.
+		if (!project.href.startsWith('#')) searchable.push({ ...project, kind: project.line, image: project.logo });
+	}
 	for (const item of section.items) {
 		if (item.id) {
 			entries.set(item.id, { section, item });
@@ -75,6 +84,7 @@ for (const result of searchable) {
 
 // Old bookmarks go to the original writing or media, without a second retelling.
 const formerRoutes = new Map([
+	['now', 'projects'],
 	['work-with-me', 'work'],
 	['music/musician', 'mantras/the-session-musician'],
 	['music/inexrock', 'music/in-extremis'],
@@ -160,13 +170,13 @@ function navLink(page, current) {
  */
 function Masthead({ section, openSearch }) {
 	const [more, setMore] = useState(false);
-	const isCollection = section.cover && section !== writing;
+	const isCollection = section.cover && !navigation.includes(section);
 	const active = ['articles', 'mantras'].includes(section.id) ? 'writing' : isCollection ? home.id : section.id;
 	const primary = [];
 	const topics = [];
 	for (const page of navigation) primary.push(navLink(page, active));
 	for (const topic of collections) {
-		if (topic !== writing) topics.push(navLink(topic, section.id));
+		if (!navigation.includes(topic)) topics.push(navLink(topic, section.id));
 	}
 
 	/** Expand or collapse the secondary destinations on narrow screens. */
@@ -223,6 +233,7 @@ function ProjectCover({ project }) {
 				<img className="brand" src={project.logo} alt="" />
 				<h3 className="cover-title">{project.title}</h3>
 				<p>{project.line}{project.panorama && <Direction href={project.href} size="1em" />}</p>
+				{project.credit && <span className="venture-credit">{project.credit}</span>}
 			</div>
 			{!project.panorama && <ArrowUpRight className="cover-arrow" size={31} weight="light" aria-hidden="true" />}
 		</a>
@@ -232,7 +243,7 @@ function ProjectCover({ project }) {
 /**
  * Feature db3.ai across the opening screen, then group the marketing projects
  * under their own heading before the archive begins.
- * @returns {JSX.Element} Current projects in the same order as the Now page.
+ * @returns {JSX.Element} Current work with a link to all active projects.
  */
 function Latest() {
 	const [platform, ...marketing] = currentWork;
@@ -243,7 +254,7 @@ function Latest() {
 			<section className="latest" aria-labelledby="now-heading">
 				<header className="wrap">
 					<span className="caption">Latest</span>
-					<h2 id="now-heading"><a href={vaultHref('#now')}>What I’m working on <Direction href="#now" size={32} /></a></h2>
+					<h2 id="now-heading"><a href={vaultHref('#projects')}>What I’m working on <Direction href="#projects" size={32} /></a></h2>
 				</header>
 				<ProjectCover project={platform} />
 			</section>
@@ -308,15 +319,13 @@ export function VaultGrid() {
 }
 
 /**
- * Render the editorial lead separately from the other material in a collection.
- * @param {{section: object}} props Topic or personal page with an ordered list of items.
- * @returns {JSX.Element} A curated feature and reading list.
+ * Keep the same source links and editing controls on all collection lists.
+ * @param {{section: object, items: object[], heading?: 'h2'|'h3'}} props List and heading level.
+ * @returns {JSX.Element} Linked entries in editorial order.
  */
-function Collection({ section }) {
-	const [lead, ...rest] = section.items;
-	const href = entryUrl(section, lead);
+function EntryList({ section, items, heading: Heading = 'h2' }) {
 	const rows = [];
-	for (const item of rest) {
+	for (const item of items) {
 		const to = entryUrl(section, item);
 		rows.push(
 			<li key={to}>
@@ -324,7 +333,7 @@ function Collection({ section }) {
 					<a className="listing" href={vaultHref(to)}>
 						{to === '#work-stream' ? <AiByline /> : <span className="caption">{item.kind}</span>}
 						<div>
-							<h2>{item.logo && <img className="brand" alt="" src={item.logo} />}{item.title}</h2>
+							<Heading>{item.logo && <img className="brand" alt="" src={item.logo} />}{item.title}</Heading>
 							{item.summary && <PassageText>{item.summary}</PassageText>}
 						</div>
 						<Direction href={to} size={26} />
@@ -333,6 +342,56 @@ function Collection({ section }) {
 			</li>,
 		);
 	}
+	return <ul className="more">{rows}</ul>;
+}
+
+/**
+ * Give active products and books their own illustrated links. The archive
+ * below keeps past work and experiments accessible by their original URLs.
+ * @returns {JSX.Element} The public Projects page and offline equivalent.
+ */
+export function ProjectIndex() {
+	const products = [];
+	for (const project of projects.active) {
+		products.push(
+			<li key={project.id}>
+				<a className="project-link" href={vaultHref(project.href)}>
+					<img className={'project-print print-' + project.id} src={project.cover} width="1536" height="1024" alt="" />
+					<div>
+						<h2>{project.title} <Direction href={project.href} size={22} /></h2>
+						<p>{project.line}</p>
+						{project.credit && <span className="project-credit">{project.credit}</span>}
+					</div>
+				</a>
+			</li>,
+		);
+	}
+	return (
+		<article className="content library-index project-index">
+			<header className="shelf-heading">
+				<h1>Active projects</h1>
+				<nav aria-label="Project updates">
+					<a href={vaultHref('#work-stream')}>Work stream <Direction href="#work-stream" size={18} /></a>
+				</nav>
+			</header>
+			<SectionNote slug="projects" />
+			<ul className="active-projects">{products}</ul>
+			<h2 className="shelf-subhead">Books</h2>
+			<Books heading="h3" />
+			<h2 className="shelf-subhead">Other projects</h2>
+			<EntryList section={projects} items={projects.items} heading="h3" />
+		</article>
+	);
+}
+
+/**
+ * Render the editorial lead separately from the other material in a collection.
+ * @param {{section: object}} props Topic or personal page with an ordered list of items.
+ * @returns {JSX.Element} A curated feature and reading list.
+ */
+function Collection({ section }) {
+	const [lead, ...rest] = section.items;
+	const href = entryUrl(section, lead);
 	return (
 		<article className={'collection content ' + section.id}>
 			<header className="intro">
@@ -354,7 +413,7 @@ function Collection({ section }) {
 				</a>
 			</Passage>
 			{lead.releases && <Discography records={lead.releases} />}
-			<ul className="more">{rows}</ul>
+			<EntryList section={section} items={rest} />
 		</article>
 	);
 }
@@ -631,6 +690,7 @@ export function App({ initialRoute }) {
 			<Masthead section={section} openSearch={openSearch} />
 			<main id="content" tabIndex="-1" ref={main}>
 				{section.id === home.id ? <VaultGrid />
+					: section === projects && !item ? <ProjectIndex />
 					: section === writing || library.includes(section) ? <ReadingRoom key={item?.id || section.id} section={section} item={item} filters={filters} />
 					: item ? <Story key={item.id} section={section} item={item} /> : <Collection section={section} />}
 			</main>
@@ -647,11 +707,11 @@ export function App({ initialRoute }) {
 						<a href={linkedin}>LinkedIn</a>
 					</nav>
 				</div>
-				<a className="db3-banner" href="https://db3.ai/">
-					<span>Build and host your site with</span>
-					<img src={db3Wordmark} width="72" height="22" alt="db3.ai" />
-					<ArrowUpRight size={16} aria-hidden="true" />
-				</a>
+				<div className="footer-credit">
+					<a href="https://db3.ai/">Build and host your site with <span>db3.ai</span></a>
+					<span aria-hidden="true">·</span>
+					<a className="site-link" href={import.meta.env.MODE === 'pages' ? '/site/' : site + '/site/'} aria-label="Previous site">site</a>
+				</div>
 			</footer>
 			<Search dialogRef={dialog} />
 		</>

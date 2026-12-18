@@ -40,7 +40,7 @@ img, svg { display: block; }
 svg { flex-shrink: 0; }
 ul { list-style: none; padding: 0; }
 a { color: inherit; text-decoration: none; }
-h1, h2 { font-weight: 320; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+h1, h2, .project-index h3 { font-weight: 320; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
 ::selection { color: white; background: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 main:focus { outline: none; }
@@ -294,6 +294,7 @@ a[href^="https://flex-digital.net/"] :is(.brand, .mark) { background: #282828; p
 	text-shadow: inherit;
 }
 .venture-label p { font-size: clamp(15px, 4.15cqw, 25px); line-height: 1.15; margin-top: .5cqw; text-wrap: balance; }
+.venture-credit { font-size: clamp(13px, 3.1cqw, 18px); line-height: 1.2; margin-top: .85cqw; }
 .venture .cover-arrow { color: white; }
 .flex .venture-label p { max-width: 21em; }
 
@@ -345,7 +346,7 @@ a[href^="https://flex-digital.net/"] :is(.brand, .mark) { background: #282828; p
 .welcome h2 { font-size: clamp(41px, 4.1vw, 65px); }
 .welcome p { font-size: clamp(20px, 1.6vw, 24px); color: var(--muted); margin-top: 22px; }
 .welcome .text-link { margin-top: 16px; }
-.signature { width: 88px; margin: 21px auto 0; mix-blend-mode: multiply; }
+.signature { width: 88px; aspect-ratio: 321 / 205; margin: 21px auto 0; mix-blend-mode: multiply; }
 
 /* Subject shelves, feature, and the reading pages. */
 .intro {
@@ -390,7 +391,7 @@ a[href^="https://flex-digital.net/"] :is(.brand, .mark) { background: #282828; p
 .projects .feature-image { border: 1px solid var(--line); object-fit: contain; height: auto; }
 .brains .feature-image { object-position: center 33%; }
 .brains .story-image { object-fit: contain; }
-.ai .feature-image, .now .feature-image, .story.ai .story-image {
+.ai .feature-image, .story.ai .story-image {
 	height: auto;
 	max-height: none;
 	aspect-ratio: auto;
@@ -416,7 +417,7 @@ a[href^="https://flex-digital.net/"] :is(.brand, .mark) { background: #282828; p
 }
 
 .listing .caption { padding-top: 5px; }
-.listing h2 { font-size: clamp(28px, 2.35vw, 36px); font-weight: 410; }
+.listing :is(h2, h3) { font-size: clamp(28px, 2.35vw, 36px); font-weight: 410; }
 .listing p { margin: 8px 0 0; max-width: 58ch; font-size: 19px; }
 .collection, .story { margin-bottom: clamp(50px, 7vw, 108px); }
 
@@ -610,24 +611,22 @@ dialog::backdrop { background: #18161480; backdrop-filter: blur(6px); }
 
 footer nav { display: flex; margin-left: auto; gap: 28px; }
 .footer-name { font-weight: 590; color: var(--ink); }
-.db3-banner {
+.footer-credit {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: .46em;
-	padding: 22px 12px calc(22px + env(safe-area-inset-bottom));
-	background: #f6f3eb;
-	font-size: clamp(15px, 4.4vw, 19px);
-	line-height: 1.25;
+	gap: .65em;
+	padding-bottom: calc(17px + env(safe-area-inset-bottom));
+	color: var(--muted);
+	font-size: 15px;
+	line-height: 1.4;
 }
-.db3-banner img { width: 3.8em; height: auto; }
-.db3-banner span { padding-top: .18em; }
-.db3-banner svg { color: var(--accent); }
-.db3-banner:focus-visible { outline-offset: -4px; }
+.footer-credit a { padding-block: 12px; }
+.footer-credit a span, .site-link { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (hover: hover) {
 	.latest h2 a:hover { color: var(--accent); }
-	.utility:hover, .main-nav a:hover, .section-nav a:hover, .search-box a:hover, .related:hover, footer a:hover, .listing:hover h2 { color: var(--accent); }
+	.utility:hover, .main-nav a:hover, .section-nav a:hover, .search-box a:hover, .related:hover, footer a:hover, .listing:hover :is(h2, h3) { color: var(--accent); }
 	.feature:hover .text-link, .text-link:hover, .back:hover { color: var(--ink); }
 	.feature:hover svg, .text-link:hover svg, .listing:hover svg, .related:hover svg { transform: translateX(4px); }
 	.cover:not(.db3):hover { transform: translateY(-3px); box-shadow: 0 7px 13px #2117082e; }

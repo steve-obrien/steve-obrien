@@ -67,6 +67,39 @@ function ArticleList() {
 }
 
 /**
+ * Share the same two manuscripts, covers and reading links between Projects
+ * and Writing. Each title sits one level below its containing heading.
+ * @param {{heading?: 'h2'|'h3'}} props Heading level for the two book titles.
+ * @returns {JSX.Element} The two linked book covers and their captions.
+ */
+export function Books({ heading: Heading = 'h2' }) {
+	return (
+		<section className="books" aria-label="Books">
+			<a className="book-feature" href={vaultHref('#mantras')}>
+				<div className="book-stage">
+					<img className="jacket" src={cover} width="1024" height="1536" alt="" />
+				</div>
+				<div className="book-details">
+					<span className="caption">An engineer’s perspective</span>
+					<Heading>{bookTitle}</Heading>
+					<span className="text-link">Read the {mantras.length} mantras <ArrowRight aria-hidden="true" /></span>
+				</div>
+			</a>
+			<a className="book-feature" href={vaultHref('#brains/' + intelligence.id)}>
+				<div className="book-stage hardback">
+					<img src={intelligence.image} width="1024" height="1536" alt="" />
+				</div>
+				<div className="book-details">
+					<span className="caption">{intelligence.kind}</span>
+					<Heading>{intelligence.title}</Heading>
+					<span className="text-link">About the book <ArrowRight aria-hidden="true" /></span>
+				</div>
+			</a>
+		</section>
+	);
+}
+
+/**
  * Show both books before the articles. Link the first to the complete
  * contents and the second to the existing book page and mailing list.
  * @param {{section: object}} props Writing collection and related links.
@@ -94,28 +127,7 @@ function Writing({ section }) {
 				</nav>
 			</header>
 			<SectionNote slug="writing" />
-			<section className="books" aria-label="Books">
-				<a className="book-feature" href={vaultHref('#mantras')}>
-					<div className="book-stage">
-						<img className="jacket" src={cover} width="1024" height="1536" alt="" />
-					</div>
-					<div className="book-details">
-						<span className="caption">An engineer’s perspective</span>
-						<h2>{bookTitle}</h2>
-						<span className="text-link">Read the {mantras.length} mantras <ArrowRight aria-hidden="true" /></span>
-					</div>
-				</a>
-				<a className="book-feature" href={vaultHref('#brains/' + intelligence.id)}>
-					<div className="book-stage hardback">
-						<img src={intelligence.image} width="1024" height="1536" alt="" />
-					</div>
-					<div className="book-details">
-						<span className="caption">{intelligence.kind}</span>
-						<h2>{intelligence.title}</h2>
-						<span className="text-link">About the book <ArrowRight aria-hidden="true" /></span>
-					</div>
-				</a>
-			</section>
+			<Books />
 			<h2 className="shelf-subhead"><a href={vaultHref('#articles')}>Articles <ArrowRight weight="light" aria-hidden="true" /></a></h2>
 			<ArticleList />
 			<h2 className="shelf-subhead">Elsewhere in the Vault</h2>

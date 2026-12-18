@@ -62,6 +62,19 @@ const updateDocumentHead = (route) => {
 	}
 };
 
+/**
+ * Leave the Vue reader when a visitor follows a link back to a Vault page.
+ * The initial request and links between legacy pages still use Vue Router.
+ * @param {import('vue-router').RouteLocationNormalized} to Requested URL.
+ * @param {import('vue-router').RouteLocationNormalized} from Current Vue route.
+ * @returns {boolean} Whether Vue should perform this navigation.
+ */
+function openVault(to, from) {
+	if (!from.matched.length || !/^\/(?:$|(?:articles|projects|work-stream|mantras)(?:\/|$))/.test(to.path)) return true;
+	window.location.assign(to.fullPath);
+	return false;
+}
+
 export const createApp = ViteSSG(
 	App,
 	{
@@ -87,6 +100,7 @@ export const createApp = ViteSSG(
 			return;
 		}
 
+		if (import.meta.env.PROD) router.beforeEach(openVault);
 		router.afterEach((to) => updateDocumentHead(to));
 	},
 );
