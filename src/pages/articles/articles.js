@@ -1,3 +1,5 @@
+import { getPublicationMetadata } from '../news/publication.js';
+
 const articleModules = import.meta.glob('./content/**/*.md', {
 	query: '?raw',
 	import: 'default',
@@ -163,6 +165,7 @@ function calculateReadingTime(body) {
  * 	listed: boolean,
  * 	readingTime: string,
  * 	tags: string[],
+ * 	publication: ReturnType<typeof getPublicationMetadata>,
  * 	body: string
  * }} Normalised article record.
  */
@@ -197,6 +200,7 @@ function normaliseArticle(path, raw) {
 		listed: meta.listed !== false,
 		readingTime: calculateReadingTime(body),
 		tags: Array.isArray(meta.tags) ? meta.tags : [],
+		publication: getPublicationMetadata(meta),
 		body,
 	};
 }

@@ -1,9 +1,1170 @@
 /**
  * Editorial work diary. Dates describe when the work happened, in Europe/London.
- * Keep source notes in docs/work-stream; they must not enter the public bundle.
- * New entries need a unique slug, date, kind, title, summary, projects and paragraphs.
+ * Keep evidence in docs/work-stream and public content in this collection.
  */
-export const workEntries =[
+export const workEntries = [
+	{
+		"slug": "2026-11-02",
+		"date": "2026-11-02",
+		"kind": "daily",
+		"title": "Reduce idle work, make execution explicit",
+		"summary": "Scout reached a documented Cloud test deployment; Framework consolidated flows and queue polling, while Cloud strengthened machine contracts and environment-aware operations.",
+		"projects": [
+			"GrowthScout",
+			"db3 Framework",
+			"db3.ai Cloud",
+			"Technical research"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Node.js",
+			"Kubernetes",
+			"Docker",
+			"MariaDB",
+			"Redis",
+			"Background jobs",
+			"Zod",
+			"REST API",
+			"Git",
+			"Fastify",
+			"Dolt"
+		],
+		"paragraphs": [
+			"Monday’s work connected application code with deployment evidence and reduced several sources of idle overhead. Steve’s projects also made flow definitions, machine messages and dependency ownership more explicit. The strongest runtime result is a documented Cloud-hosted Scout test copy; the newer Framework and Cloud commits retain their own validation limits."
+		],
+		"highlights": [
+			{
+				"title": "GrowthScout · merge the Cloud profile with a working test-copy record",
+				"detail": "PR 119 merged the web/API, queue-worker, scheduler, database and storage profile, public-origin fallbacks, health-probe routing and code-agent inventory. The PR records a Kaniko build, migrations creating 76 tables, and HTTP 200 from the public page, /app and /api/ready on the test copy. Types, conventions, framework checks and targeted suites passed. The full suite was not rerun after the Framework snapshot update; eleven failures reproduced on an earlier revision. This is recorded test-environment delivery, not a production cutover or a fresh live audit. Later commits add the hosted-blog tunnel process and pin the Cloud database to MariaDB 12.3 without establishing their rollout."
+			},
+			{
+				"title": "db3 Framework · share idle queue waits and combine worker pools",
+				"detail": "Committed queue code parks idle slots behind one shared wait, allowing one slot to check after an interval and waking the next immediately after a claim. A backlog can still fill the pool, while an empty pool avoids one claim pass per slot; Redis shares a blocking wait rather than opening one per slot. queue:work --pool=a,b can run multiple configured pools in one process, retaining each pool’s concurrency, interval and admission rules and draining all on shutdown. Concurrency, Redis and console test changes accompany the implementation; no new measured production reduction or completed full-suite run was established."
+			},
+			{
+				"title": "Framework and Cloud · converge on file-based flows owned by each application",
+				"detail": "The schema-version-2 editor gained webhook, hosted-form and schedule triggers, structured agent returns, explicit exits and synchronous/asynchronous subflow steps. Monday then removed the older block-and-port runtime and designer, leaving one flow shape. Cloud edits an environment’s flow files on its Git branch; saves commit and request deployment, while run history is read through that environment’s SQL tunnel. Production editing becomes read-only when other environments exist. Source and test changes establish the implementation; a successful end-to-end editing, deployment and trigger journey was not recorded here. Sunday’s dual-shape support is therefore historical, not the final architecture."
+			},
+			{
+				"title": "db3.ai Cloud · define machine messages once instead of parsing progress text",
+				"detail": "Cloud, its machine agent and host service now share Zod schemas for heartbeat, release, build, backup, runtime, SQL, file and host messages. Agent-side protocol modules enter the type-check command. Release stages arrive as structured data and map through one lifecycle function; SQL responses explicitly carry columns, rows and affectedRows. Contract test sources exercise real agent builders/client against Cloud routes. This is committed protocol consolidation with executable checks added, not a claim that every machine version was upgraded or every check passed."
+			},
+			{
+				"title": "db3.ai Cloud · reduce probe overhead and separate reservations from limits",
+				"detail": "Database container probes now use kubelet TCP checks instead of repeatedly launching healthcheck processes; application health endpoints retain real database queries. That makes port readiness a narrower signal than SQL readiness. Resource rendering lowers reserved memory to a quarter of configured size with a minimum, retaining the full size as the limit and using the same calculation for placement checks. Rendering tests changed alongside the code. The commits target idle overhead and packing constraints; no controlled before/after performance benchmark or general capacity guarantee was established."
+			},
+			{
+				"title": "db3.ai Cloud · preserve environment changes and reveal operational causes",
+				"detail": "WordPress plugin/theme changes on the persistent disk can be compared with the environment branch, committed before deployment or during periodic checks, and checked against published version checksums; simultaneous disk/Git changes are flagged. Other committed fixes serialize host-status writes, check promotion through the target gateway and report Git conflicts only when the branch actually moved. These mechanisms address distinct synchronization and diagnosis failures. They remain source-level outcomes here, without a completed live verification record for every path."
+			},
+			{
+				"title": "db3 Framework · specify an optional public API before building its HTTP layer",
+				"detail": "The new private @db3.ai/api package defines an off-by-default db3/api.json contract, per-route access modes, caller/key types, a discovery manifest and asynchronous agent-run request/status shapes. Configuration parsing and agent-service logic exist, but registerApi remains a stub and the HTTP contract suite is explicitly expected to fail until implementation. This is a reviewable API boundary, not an available REST service."
+			},
+			{
+				"title": "Framework dependency review · distinguish installation from the serving runtime",
+				"detail": "The read-only review traced Express through the Agents/MCP SDK dependency chain rather than a direct Framework HTTP dependency; the inspected site serves requests with Fastify. It also identified that moving heavyweight integrations behind explicit provider packages would require changing App’s eager service imports. Service subpath exports alone would not shrink the installed dependency graph. No package split, dependency repair or deployment was performed."
+			},
+			{
+				"title": "Database research · locate Dolt branching in the storage engine",
+				"detail": "The documentation and Go-source review concluded that SQL procedures control branches backed by immutable, content-addressed Prolly Trees. Branch creation reuses a database root; edits share unchanged blocks, while three-way merges compare branch versions against a common ancestor. SQL transaction commits and version-history commits have different roles. This suggests a useful model for draft/review workflows, but no application adoption, query-compatibility trial or benchmark was completed."
+			}
+		]
+	},
+	{
+		"slug": "week-2026-10-26",
+		"date": "2026-11-01",
+		"kind": "weekly",
+		"period": "26 October–1 November 2026",
+		"title": "Connect the contract to the running system",
+		"summary": "Cloud hosting, queue observability, migration safety and developer-facing interaction advanced together, with production outcomes separated from committed source and local experiments.",
+		"projects": [
+			"db3.ai Cloud",
+			"db3 Framework",
+			"Dock",
+			"GrowthScout",
+			"DOM Studio",
+			"Co-parent",
+			"Personal site"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Node.js",
+			"Vue",
+			"Docker",
+			"Kubernetes",
+			"WebSocket",
+			"MariaDB",
+			"Database migrations",
+			"Cloudflare R2",
+			"Background jobs",
+			"Git"
+		],
+		"paragraphs": [
+			"This week Steve’s projects made more of the path from code to running application explicit: process profiles, deployment state, worker activity, migration history and recovery artifacts. I can trace meaningful outcomes on all seven dates, but unavailable Computer History, some repository-history timeouts and omitted private work leave coverage gaps. The notes are a supported selection, not a complete activity log."
+		],
+		"highlights": [
+			{
+				"title": "Cloud and Framework · turn app profiles into a bounded hosting path",
+				"detail": "Process declarations and database configuration progressed through connected-machine enrollment, public-Git builds and deployment controls. Monday’s controlled pilot observed successful updates and preservation of the previous application after bad-image and crash cases. Multi-node source later added readiness aggregation and workload spreading, while retaining local-volume and database-failover limitations. Sunday added managed-host and app-creation contracts. Those later commits do not extend the pilot’s live proof to every hosting path.",
+				"comment": {
+					"quote": "getting DB3 cloud to host itself is an important milestone in proving complex deployment.  Dogfooding is very important - but this oen is quite meta and screws with your brain. It feels similar to producing IDE's that are used to make the IDE - or compilers used to compile the compiler.",
+					"date": "2026-11-11"
+				}
+			},
+			{
+				"title": "Cloud and Dock · show what resources and workers are doing",
+				"detail": "Resource cards gained per-card details/logs, request sequencing, time-series peaks and explicit coverage gaps. Dock added k3s pod controls and CPU/memory charts; both products refined core counts, hover values and sample times. Framework’s Sunday worker-presence table connects queue selection, heartbeats and current jobs to Cloud’s queue views. Merged UI work and controlled browser checks are distinct from packaged desktop releases; the newest queue increment has source/test coverage without a recorded passing run."
+			},
+			{
+				"title": "Cloud and Framework · protect database history and recovery paths",
+				"detail": "Migration inspection gained compatibility handling for older ledgers and registered-app scoping. Local Framework defaults moved to db3_migrations and db3_migrations_lock with a stop on unconverted legacy tables; 1,118 tests passed with 27 skipped, but existing application databases were not renamed. Cloud merged explicit MariaDB engine versions and R2 backup/guarded-restore source with controlled tests. A backup implementation and a version floor still do not establish a live recovery drill or safe engine downgrade."
+			},
+			{
+				"title": "GrowthScout · verify targeted production fixes and retain local limits",
+				"detail": "The model update reached production with existing queued work retaining its selected model. Sitemap comparison now associates a successful redirect destination with its original request; live checks found zero new candidates or updates across 153 checked pages. Sidebar behavior was separately verified on live desktop/mobile. Timeout diagnosis identified a deadline/error-reporting interaction without claiming a fix. Cloud-origin and health-probe changes landed in source Sunday, with no verified production hosting cutover."
+			},
+			{
+				"title": "Framework and db3.ai · advance flow authoring without hiding unfinished checks",
+				"detail": "Local named-flow/webhook work passed 54 focused checks and browser coverage while broader failures and type/build blockers remained explicit. Sunday’s committed graph format adds named steps, ordered references, exits and branching under a run-row lock, with compiler/integration test additions. The earlier webhook branch was safely pushed before returning to main. Branch preservation, graph implementation and a verified deployed flow remain separate outcomes."
+			},
+			{
+				"title": "DOM Studio · move development and improve the interaction surface",
+				"detail": "The initial private distribution grew into filtered development history and a complete local-checkout changeover, preserving the original checkout as a backup. Recorded build, package and 63-test checks passed. Column resizing now uses displayed widths, homepage demos gain browser-width space and shared frames, and document collaboration appears inline. Current edits were pushed to the cleaned repository. Production deployment and npm publication remain attached to the previous operational repository."
+			},
+			{
+				"title": "Co-parent and personal site · preserve working scope while separating the next step",
+				"detail": "The extracted calendar app gained local Vue/Express, schema/authentication and temporary import/API checks, then a renamed private repository. No production cutover was recorded. The personal site gained local publication browsing/search/feed work with seven tests and a build, remaining uncommitted and undeployed in its source record. Beginner/advanced learning paths and the prompt-injection course remain plans, not recorded or published courses."
+			},
+			{
+				"title": "Framework developer experience · repair the local loop and assess tooling honestly",
+				"detail": "The local development launcher now starts or reuses docs/site services and preserves servers it did not create; changing the watcher addressed a restart loop caused by temporary Vite files. Local HTTPS responses were checked. The Vite+ assessment identified Vitest’s programmatic APIs, custom test workers, SSR, generated starters and package consumers as compatibility work. No tooling migration or benchmark improvement was established."
+			}
+		],
+		"closingParagraphs": [
+			"The useful next checks are concrete: complete the operational repository changeover, exercise backup restoration against a real target, and validate the newest hosting and queue contracts end to end. Source ownership and runtime behavior need to meet at the same revision."
+		]
+	},
+	{
+		"slug": "2026-11-01",
+		"date": "2026-11-01",
+		"kind": "daily",
+		"title": "Make the running state legible",
+		"summary": "DOM Studio completed its development-repository move and improved interactive demos; Framework and Cloud added flow graphs, worker visibility and more explicit hosting contracts.",
+		"projects": [
+			"DOM Studio",
+			"db3 Framework",
+			"db3.ai Cloud",
+			"GrowthScout"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Vue",
+			"Node.js",
+			"WebSocket",
+			"Kubernetes",
+			"MariaDB",
+			"Background jobs",
+			"Flow graphs",
+			"Git",
+			"nginx"
+		],
+		"paragraphs": [
+			"Sunday connected visible behavior to the state underneath it: a grid divider follows the pointer, queue cards can identify workers, and deployment configuration describes how an application should start. Steve’s DOM Studio development checkout also moved to its cleaned repository. The hosting work below is recorded source implementation; it does not establish a production migration."
+		],
+		"highlights": [
+			{
+				"title": "DOM Studio · align column resizing with rendered geometry",
+				"detail": "Data-grid resizing now starts from displayed widths, keeping the divider under the cursor without changing neighboring widths unexpectedly. Right-pinned columns resize from their left edge. Desktop/mobile browser checks and the production build passed. Initially local, this work was subsequently transferred into the cleaned development repository and pushed with the other current edits. No website deployment or npm release was established."
+			},
+			{
+				"title": "DOM Studio · give demos space and expose collaboration immediately",
+				"detail": "Large homepage demos now use the browser width with small gutters while introductory text remains narrower. The grid, scheduler, document editor and AI previews share one outer frame, removing duplicated side borders while retaining useful dividers. The document-editor page shows both collaborative editors inline instead of hiding the preview behind an extra step. Recorded desktop/mobile checks passed; the final source was pushed at 20547f6."
+			},
+			{
+				"title": "DOM Studio · complete the local development-repository changeover",
+				"detail": "The new private repository gained filtered development history with authors and dates preserved, rather than remaining a single source snapshot. Current working edits were transferred, and the existing project folder now points at the cleaned checkout so Dock and the local URL continue to work. The original checkout remains a backup. Recorded validation includes 63 tests, build and package smoke checks. Production deployment and npm publication still use the previous operational repository; their migration remains separate work."
+			},
+			{
+				"title": "db3 Framework · compile named flow graphs and execute branches",
+				"detail": "Committed schema-version-2 flow files key steps by name and support input, earlier-step and environment references, explicit secret values, named exits and conditional branches. The compiler checks settings, cycles, disconnected steps and reference ordering. The runtime queues taken branches, marks untaken steps skipped and advances parallel steps under the run-row lock; exhausted retries take an error exit. Existing flow shapes remain supported. Compiler and integration test sources were added, but this review found no dated completed test run or production execution proof for the increment."
+			},
+			{
+				"title": "Framework and Cloud · connect queue depth to worker presence",
+				"detail": "Database workers now upsert queue selection, idle/busy state, current job, processed/failed counts and heartbeat into jobs_workers when the application installs the model. Missing tables are tolerated and stale records are pruned. Cloud’s committed reader and cards combine that presence with waiting/running/delayed/failed jobs, oldest wait and warnings for unserved queues or stale workers. This gives an operator more than a process-is-running indicator. Integration and UI test changes exist; passing execution and live rollout were not independently established."
+			},
+			{
+				"title": "db3.ai Cloud · expand app creation and managed-machine source contracts",
+				"detail": "Committed app creation now covers Git-backed WordPress/static templates, local uploads and GitHub import. A new Node.js host service maintains an outbound WebSocket and applies versioned, enumerated machine settings, with change history and pause/resume controls. Separate commits add signed host-release artifacts and list code-defined agents during deployment. These are source and artifact changes, not proof that each setup route completed on a real connected machine or that a signed bundle was installed."
+			},
+			{
+				"title": "Cloud and GrowthScout · repair deployment boundaries and origin selection",
+				"detail": "Merged Cloud PR 32 separates visitor rate-limit buckets and raises nginx upload limits above the application’s accepted payload size. Its final recorded checks passed 17 focused tests, types and nginx configuration validation; the broader run retained one database-related failure, and Docker routing checks were unavailable. Later source changes remove deleted environment keys through Kubernetes Secret.data ownership, let Scout health probes bypass application-host routing, and derive otherwise-unset public/CORS URLs from APP_ORIGIN. Explicit application settings retain precedence. These fixes have source and regression coverage, but this review does not establish a successful public Cloud-hosted Scout release."
+			},
+			{
+				"title": "db3.ai · preserve the webhook-trigger branch before returning to main",
+				"detail": "The flows-webhook-triggers branch was pushed at a360478 and the primary checkout returned to a clean, current main. There was no separate flow worktree to remove; the older clean checkout holding main was detached with its files preserved. This establishes branch preservation and checkout state, not a merge, deployment or completion of the flow feature’s remaining validation."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-31",
+		"date": "2026-10-31",
+		"kind": "daily",
+		"title": "Preserve the path back",
+		"summary": "Cloud merged database version and off-server backup controls; Framework changed migration-ledger defaults locally and assessed a tooling move without confusing compatibility evidence with adoption.",
+		"projects": [
+			"db3.ai Cloud",
+			"db3 Framework",
+			"GrowthScout"
+		],
+		"technicalTags": [
+			"MariaDB",
+			"Database migrations",
+			"Cloudflare R2",
+			"Kubernetes Jobs",
+			"TypeScript",
+			"Vite",
+			"Vitest",
+			"Backup and restore"
+		],
+		"paragraphs": [
+			"Saturday focused on preserving state across change: database versions, migration history and recovery copies. Steve’s projects gained more explicit upgrade boundaries, while the tooling review identified which compatibility checks would matter before replacing the current development loop."
+		],
+		"highlights": [
+			{
+				"title": "db3.ai Cloud · merge off-server database backups and guarded restore",
+				"detail": "The merged backup path writes compressed database dumps to an organization-scoped R2 bucket, recording size and SHA-256. Work can be queued daily, requested manually or required before a migrating release, database-version change or restore. A failed required backup stops the release before changes; restore verifies the download and refuses a dump from a newer MariaDB version than its target. Retention distinguishes daily, weekly and pre-release copies. The PR reports 227 deployment tests, types, deployment-script checks and browser coverage, using fake R2 with presigned-URL verification. This is implemented and tested source, not evidence of a live off-server recovery drill. Rollout requires the newer machine agent."
+			},
+			{
+				"title": "db3.ai Cloud · make database-engine versions part of the app profile",
+				"detail": "The app profile now selects MariaDB 11.8 or 12.3, addressing the mismatch between the previous Cloud default and an existing application database. Named versions enable the engine’s upgrade path; environments cannot move below the newest version requested by their releases. Unversioned profiles retain their existing pod specification, and older agents refuse the new profile with an update requirement. The merged change passed 216 deployment tests and type checks. Those checks establish profile/rendering behavior, not a verified production data upgrade or the ability to roll back database files to an older engine."
+			},
+			{
+				"title": "db3 Framework · rename migration ledgers without replaying existing history",
+				"detail": "The local defaults are now db3_migrations and db3_migrations_lock. Existing databases have a documented rename procedure that preserves their ledger, and migration commands stop if legacy tables remain rather than treating them as a fresh database and replaying work. Custom table names still work. Validation passed 1,118 tests, types, packaged-consumer checks and the documentation build; the full run used one worker and longer timeouts, with 27 tests skipped. The changes remain uncommitted and undeployed, and existing application databases were not renamed. A separately committed safe-migrations guide covers staged schema change and deployment checks."
+			},
+			{
+				"title": "db3 Framework and GrowthScout · assess Vite+ at the integration boundaries",
+				"detail": "The source review found the projects already on Vite 8 and Vitest 4, making a tooling migration plausible. The main compatibility work is the move to bundled Vitest 5: Scout uses programmatic test APIs, custom worker execution, migration replay, transformation caches and coverage, so changing command names alone would be insufficient. SSR adapters, Vue/Tailwind integration, starter generation, package consumers and Docker/CI commands also need verification. The recommendation preserves ordinary Vite compatibility and treats replacement of the package-generation pipeline as separate work. This remains an assessment; no Vite+ migration, clean consumer run or performance improvement was established."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-30",
+		"date": "2026-10-30",
+		"kind": "daily",
+		"title": "Make compatibility and distribution explicit",
+		"summary": "DOM Studio gained a reviewed private source distribution; Framework and Cloud repaired migration planning, clarified runtime charts and extended deployment profiles with explicit validation boundaries.",
+		"projects": [
+			"DOM Studio",
+			"db3 Framework",
+			"db3.ai Cloud",
+			"Dock"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Vue",
+			"MariaDB",
+			"Database migrations",
+			"Docker",
+			"Kubernetes",
+			"Observability",
+			"Package distribution"
+		],
+		"paragraphs": [
+			"Friday made two kinds of compatibility concrete: how a new release understands an older database, and what a reviewed source distribution actually contains. Steve’s projects also improved the operational details that help a developer distinguish a current reading from an old sample or a merged feature from a completed rollout."
+		],
+		"highlights": [
+			{
+				"title": "DOM Studio · push a reviewed source distribution privately",
+				"detail": "A separate source repository now starts from one reviewed commit, retaining the commercial license and updated setup/source-link documentation. It excludes legacy application content, production workflows and internal artifacts while leaving the original repository unchanged. Builds, package checks, desktop/mobile review and 45 tests passed; 18 database tests were skipped. The repository was pushed privately, with no collaborators invited and no public release. This prepares a reviewable distribution without claiming public availability or silently changing the existing production source."
+			},
+			{
+				"title": "db3 Framework and Cloud · inspect older databases before planning migrations",
+				"detail": "The migration compatibility check now handles installation records created before compatible_from existed: the read-only path omits the absent column and treats the older value as null, leaving schema installation to maintenance. A real MariaDB regression test removes the column, verifies both inspection methods and confirms they do not alter the table; all 28 app-installation tests and types passed. Cloud incorporated that Framework revision and separately fixed migration planning to consider registered apps rather than stale removed-app records. The latter was reproduced against a local database and corrected without treating a passing plan as a completed production migration."
+			},
+			{
+				"title": "Dock and db3.ai Cloud · make resource-chart readings interpretable",
+				"detail": "Machine views now state CPU capacity as cores. Hovering a sparkline marks the nearest sample and shows its value and timestamp, across process/container usage and Cloud resource charts. Dock records sample times and recalculates tooltip age as new observations arrive, fixing a clock frozen at the last pointer movement. The merged Dock changes passed 102 tests, types and a Chromium hover check. Cloud reports its deployment-suite checks and affected-file reruns after merging main. These are tested source changes; no packaged Dock release or independent live Cloud rollout was established."
+			},
+			{
+				"title": "db3.ai Cloud · extend build profiles for multi-stage applications",
+				"detail": "A merged process target selects a named Dockerfile stage, allowing separate images to be built from shared source and cache. Build memory can be raised for heavier client compilation, and an explicit browser process option supports the namespace behavior required by Chromium’s sandbox on the target Ubuntu setup. Such profiles require the newer machine agent rather than being sent to an older renderer. The PR reports local suite and deployment-script checks, with two test flakes repaired. Routing checks could not run in its container because Caddy was unavailable. Agent/host updates and a real application rollout remain separate steps; this does not establish a deployed Scout copy on Cloud."
+			},
+			{
+				"title": "Cloud and Framework Starter · identify login fields for password managers",
+				"detail": "The merged sign-in templates give email and password inputs explicit names and IDs, using username autocomplete for the email login identity and appropriate password autocomplete modes. This addresses password managers confusing the two inputs. Cloud’s form also uses POST so a JavaScript failure does not submit credentials in the URL. Both changes were checked with the Vue SFC compiler. The PRs explicitly did not run the full suite, so this remains a narrowly validated template correction rather than a complete password-manager compatibility claim."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-29",
+		"date": "2026-10-29",
+		"kind": "daily",
+		"title": "Resolve the lifecycle, keep the evidence",
+		"summary": "Scout shipped redirect-aware sitemap comparison and independent sidebar scrolling; local flow triggers, development-server recovery and Cloud cluster/data work advanced with explicit validation limits.",
+		"projects": [
+			"GrowthScout",
+			"db3.ai Cloud",
+			"db3 Framework",
+			"Dock"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Vue",
+			"Node.js",
+			"Webhooks",
+			"Idempotency",
+			"Kubernetes",
+			"k3s",
+			"MariaDB",
+			"AWS EC2",
+			"SEO"
+		],
+		"paragraphs": [
+			"Thursday repaired two recurring loops: sitemap redirects repeatedly presented as new work, and a development watcher repeatedly restarting its own server. Steve’s projects also gained clearer execution lifecycles for webhooks, cluster enrollment and app-owned database definitions."
+		],
+		"highlights": [
+			{
+				"title": "GrowthScout · deploy redirect-aware sitemap comparison",
+				"detail": "The crawler saved a redirect’s destination, but sitemap comparison looked for the original address and offered it as new again. The fix recognizes the successful crawl linking those URLs. Seventy-two relevant tests, types and conventions passed before deployment. Two production checks then showed zero new URLs, zero potential updates and 153 checked URLs. This is verified comparison recovery, not a claim that redirects were crawl failures. Both draft plans were preserved, and rollback remained separate from the release checkout."
+			},
+			{
+				"title": "GrowthScout · keep expanded navigation independently scrollable",
+				"detail": "Expanded sidebar links now scroll in their own region while the logo, website selector and account controls stay fixed. Twenty-nine focused tests, types and convention checks passed, followed by CI and production health checks. Independent scrolling was verified live at desktop and mobile sizes. The previous release was retained for rollback; this is a deployed layout correction rather than a local preview."
+			},
+			{
+				"title": "db3.ai · restore stable local startup and include Framework documentation",
+				"detail": "The local database first needed pending migrations; after setup, Node’s watcher still restarted whenever Vite deleted a temporary configuration file. Switching the dev command to tsx watch removed that loop while preserving source-change restarts, and Dock uses the same repaired command. A later launcher starts or reuses both the main site and Framework docs server. Local HTTPS checks for the site/docs health and learning routes passed. A shutdown check confirmed it stops only servers it started, leaving a pre-existing site process alone. This is local development recovery; the source task deliberately left the launcher running for review."
+			},
+			{
+				"title": "db3.ai flows · implement named flows and queued webhook triggers locally",
+				"detail": "Flows can be created, opened, renamed and edited, with webhook blocks in a Triggers palette feeding Flow Input. Each webhook has its own enable state, credentials and rotation; validated JSON enters normal queued execution and run history, with rate limits and idempotency keys for retries. Fifty-four focused tests and browser flow-management/execution checks passed. Full checks still report six unchanged Cloud test failures and unrelated WebSocket type errors; both Vite bundles compile, but the standard build is blocked. The migration was exercised only in test databases. These changes remain uncommitted and undeployed."
+			},
+			{
+				"title": "db3.ai Cloud · merge additional-node enrollment with explicit storage limits",
+				"detail": "A connected k3s computer can now issue a short-lived join command for another Linux machine on a shared private network or Tailscale. Ready-node CPU and memory become cluster totals, while process placement uses hostname spreading without requiring multiple nodes. Databases, registry and storage remain attached to their local-path volumes. The PR reports 251 tests, type checks, installer tests against stubs and an end-to-end Computers UI check. It explicitly excludes autoscaling and database replication or failover. This is merged implementation and test evidence, not an observed multi-node production availability result."
+			},
+			{
+				"title": "db3.ai Cloud and Framework · describe disks and database fields through shared contracts",
+				"detail": "Committed source adds named environment disks passed to the app through DB3_STORAGE_DISKS, with the original single-disk format retained for compatibility. Framework storage can use those host-provided disk definitions. Database field settings include labels, help, choices, links and row-label columns; foreign keys appear as linked rows, while settings owned by application code remain read-only in the portal. Framework migration work records model metadata, and table definitions can live as files. The dated source and test additions establish implementation work; no fresh end-to-end deployment or data-migration result was established for this combined increment."
+			},
+			{
+				"title": "db3.ai Cloud · add an AWS adapter behind the existing provider API",
+				"detail": "The committed provider abstraction gives DigitalOcean and AWS the same account, catalog, create, address and destroy operations. The AWS adapter signs EC2 Query API requests and provisions from an Ubuntu image through the existing installation path. The source includes signature checks against botocore and fake-provider/UI test coverage. That establishes an implemented adapter and test seams, not a verified paid EC2 provisioning cycle. No production infrastructure purchase or live-provider result is inferred from the commit."
+			},
+			{
+				"title": "GrowthScout · confirm the combined audit report remains unfinished",
+				"detail": "The source review separates existing technical SEO checks, saved AI-visibility evidence and content planning from the still-missing combined workflow. Plans already use saved visibility evidence to explain topic choices, but there is no completed single saved, shareable audit joining those findings into a prioritized content plan. Current reporting instead covers seven-day improvements and milestones. This review made no code changes, ran no fresh audit and did not verify the deployed feature set; it defines the remaining product work rather than announcing a new report."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-28",
+		"date": "2026-10-28",
+		"kind": "daily",
+		"title": "Expose useful state, preserve the action",
+		"summary": "Cloud merged resource-health panels and environment storage; Scout simplified local customer-facing labels and designed a recovery contract that retains the user’s intended action.",
+		"projects": [
+			"db3.ai Cloud",
+			"GrowthScout",
+			"AI engineering course"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Vue",
+			"Kubernetes",
+			"Persistent volumes",
+			"MariaDB",
+			"Observability",
+			"Background jobs",
+			"State machines",
+			"Prompt injection"
+		],
+		"paragraphs": [
+			"Wednesday focused on making state useful: a resource card can explain its health, a storage panel can manage persistent files, and an interrupted action should survive its recovery flow. Steve’s work also separates operational detail that helps a developer from provider labels that add little to a customer’s task."
+		],
+		"highlights": [
+			{
+				"title": "db3.ai Cloud · inspect each resource from its app-map card",
+				"detail": "The merged panel gives map cards Details and Logs tabs. Website summaries count requests observed since opening; database details include connections, query rate, cache hit rate and data size; network details expose tunnel connections and status-class rates. Pod CPU/memory charts and logs stay scoped to the selected resource. Agent probes are cached, and Cloud derives rates from consecutive counters while skipping resets and excluding its own database statements. The PR reports 221 tests, a real-database client check and desktop/phone browser flows. It requires an agent update. These are merged source and test results, not independent proof that production is serving the new panel."
+			},
+			{
+				"title": "db3.ai Cloud · add persistent environment storage and file management",
+				"detail": "An app profile can now request storage with a mount path and size. The agent creates a persistent volume claim once, mounts it into processes and the migration job, and sets STORAGE_PATH. A small file server and agent relay support streamed upload/download, while the portal’s shared media browser adds folders, rename, move, delete, previews and usage. Paths are confined to the disk, including symlinks, and downloads default to attachments. The merged PR reports 230 passing tests and clean types, including file-server, manifest, relay and browser checks. The new agent version is a rollout dependency; no backup, restore or general storage durability guarantee follows from these checks alone."
+			},
+			{
+				"title": "GrowthScout · remove provider labels from customer chat and media locally",
+				"detail": "Customer-facing chat and media no longer show the model-name labels or the unwanted explanatory message. The local commit passed 31 focused tests, type checks and naming conventions, with desktop planner verification. Mobile review was blocked by the browser connection and remains unverified. The change was not deployed. This simplifies the product interface without implying that the separate developer-facing AI Models inventory was removed."
+			},
+			{
+				"title": "GrowthScout · specify a shared access check and action-recovery contract",
+				"detail": "The design checks known eligibility when the user acts, enforces it server-side before queueing and rechecks it when a worker starts. Payment or credit denials should become structured blocked outcomes rather than ordinary retriable errors. One coordinator would map client checks, HTTP failures and conversation updates to the same recovery UI, retaining the draft, website, conversation and submission identity. Unknown state must be refreshed rather than treated as zero credits. After recovery, an unchanged request rejected before queueing can continue once; already-started work needs explicit continuation from saved progress to avoid duplicate effects. This is a saved implementation plan, with chat and planner proposed first. No application behavior changed in this step."
+			},
+			{
+				"title": "AI engineering course · plan a demonstration-led prompt-injection lab",
+				"detail": "The proposed deep dive spans roughly two hours across 12 videos, with a downloadable lab using fictional records, dummy secrets and mock action tools. Each example follows a legitimate task through injected content, observed behavior, the mistaken trust assumption, a protection and a verified replay. The key lesson is that retrieved content must not gain authority over application actions: permissions and execution controls must still hold if the model is misled. The demonstrations, lab and model-specific results remain to be built and tested before recording; neither the outline nor its defensive examples establish a completed course or proven defense."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-27",
+		"date": "2026-10-27",
+		"kind": "daily",
+		"title": "Make model and machine state inspectable",
+		"summary": "Scout shipped a model inventory and updated job selections; Cloud and Dock added upload deployment, live diagnostics and resource views, with rollout and timeout limits kept explicit.",
+		"projects": [
+			"GrowthScout",
+			"db3.ai Cloud",
+			"Dock",
+			"db3 Framework",
+			"Co-parent"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Vue",
+			"Node.js",
+			"WebSockets",
+			"Kubernetes",
+			"k3s",
+			"CLI",
+			"OAuth",
+			"Docker",
+			"Observability",
+			"AI models"
+		],
+		"paragraphs": [
+			"Tuesday made more operational choices visible: which model owns a job, what an app’s processes are doing, and how local source reaches a deployment. Steve’s projects also recorded an important distinction between a successful release and a convincing diagnosis whose fix has not yet been implemented."
+		],
+		"highlights": [
+			{
+				"title": "GrowthScout · ship the AI Models inventory and update Sol workloads",
+				"detail": "Development → AI Models exposes 28 jobs through By job and By model views, with search, area filters, configured selections and recently recorded models. It is read-only and adds no database lookup to article generation. The deployed release moves all 14 Sol 6 job selections to Sol 6.1 with updated pricing; already queued jobs keep their saved model. The original inventory increment passed 66 focused tests, types, conventions and desktop/mobile review, while initial full-suite attempts needed focused retries. The later release passed tests and CI, with production health and the live page verified. Configuration changes are therefore explicit rather than an assumed automatic model upgrade."
+			},
+			{
+				"title": "GrowthScout · isolate the streaming timeout without replaying tools",
+				"detail": "A read-only investigation found scheduled article requests ending at exactly the framework’s 60-second deadline, which includes streaming. A synthetic local timeout reproduced the same error path and three diagnostic tests passed. Because error conversion discards the original timeout cause, the production explanation remains a high-confidence inference. The framework correctly stops once streaming has begun instead of replaying potentially completed tools; failed article credits were restored. The recommendation is a deliberate article-generation timeout and clearer diagnostics. No code change, deployment or retry followed from this investigation, so the model release is not presented as its fix."
+			},
+			{
+				"title": "db3.ai Cloud · merge folder uploads and a device-login CLI",
+				"detail": "The merged source-upload path accepts archives, normalizes their content, detects a static, Node, Dockerfile or db3 app recipe, and builds against the selected machine. Generated recipes let a simple static app later grow into a fuller application. The plain-Node CLI supports browser-approved device login, folder deployment, status and logout, with JSON results for agents and a saved project link. The PR reports 201 tests, a passing build, a real-listener CLI test and a browser login/upload/deploy exercise. Deployment and an updated machine agent are listed as follow-up steps; merge alone does not prove a live folder-to-public-URL journey."
+			},
+			{
+				"title": "db3.ai Cloud · stream diagnostics and retain meaningful resource history",
+				"detail": "A token-authenticated agent WebSocket carries selected container logs and request summaries to authorized environment viewers, while sequence numbers deduplicate lines already returned by polling. Older agents retain HTTP polling, and the live channel closes after the last viewer leaves. Process/database size controls validate capacity and redeploy the current build. Computer charts retain an hour of CPU and memory observations, preserving slot peaks and gaps rather than drawing through missed heartbeats; disk usage adds an early-capacity warning. The relevant PRs record API, rendering and browser checks, including 186 tests for the live-channel/resize increment. These are merged, checked capabilities; updating the agent and gateway remains part of rollout."
+			},
+			{
+				"title": "Dock · show k3s workloads alongside process and container charts",
+				"detail": "Dock now retains recent CPU and memory samples so sparklines are populated when the browser or Electron window opens. Missing samples remain gaps. A separate merged sampler maps k3s pods to process rows with state, restart counts and metrics, including machines without Docker. Logs follow the pod; Restart deletes it for its controller to recreate, while unsupported stop/start actions are explicitly refused. The PRs report 88 tests for chart history and 95 for pod sampling, types and focused browser or shell checks. Linux CPU observations are lifetime averages, so their charts are not directly equivalent to macOS recent-average readings. No packaged desktop release was established."
+			},
+			{
+				"title": "db3.ai · make deployment pruning preserve active rollback state",
+				"detail": "The merged deployment command prepares, promotes and prunes from freshly fetched main revisions, rechecking them before promotion. Pruning reads active and previous releases under the deployment lock, retains rollback files and backups, and keeps a release folder if its containers cannot stop. Port allocation uses the lowest unreserved port instead of a folder-count formula that could collide after pruning. Four deployment tests cover retention, lock release, port reuse and failed container removal; shell syntax checks pass. These are source and test results, not evidence that every retained production release was pruned."
+			},
+			{
+				"title": "Co-parent · publish the extracted code privately without switching the service",
+				"detail": "The standalone calendar checkout was renamed and pushed to a private GitHub repository, with all nine synchronization tests passing. Private migration material remains outside Git. This is a source-control handoff rather than a deployment: the existing calendar service remains authoritative. The recorded next step is a private web beta with its own database, OAuth configuration, background synchronization, backup and rollback checks before a data/write cutover. The generalized API and native client remain later work."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-26",
+		"date": "2026-10-26",
+		"kind": "daily",
+		"title": "Connect the contract to a running app",
+		"summary": "Cloud gained tested k3s deployment machinery and live Google sign-in; shared app profiles, sitemap refreshes, a local calendar extraction and an engineering publication made their next boundaries concrete.",
+		"projects": [
+			"db3.ai Cloud",
+			"Dock",
+			"db3 Framework",
+			"GrowthScout",
+			"DOM Studio",
+			"Willbo Calendar",
+			"Personal site"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Node.js",
+			"Vue",
+			"Express",
+			"Kubernetes",
+			"k3s",
+			"Docker",
+			"OAuth",
+			"OpenAPI",
+			"SEO",
+			"RSS",
+			"CI/CD"
+		],
+		"paragraphs": [
+			"Monday connected several contracts to executable paths: a project profile becomes processes, a Cloud agent rolls out an app, and sitemap changes refresh the evidence Scout presents. Steve’s work also kept the boundaries visible between a live sign-in service, a tested deployment pilot, a build path awaiting fuller proof and local content or extraction work."
+		],
+		"highlights": [
+			{
+				"title": "Dock and db3 Framework · share an app profile from local processes to k3s",
+				"detail": "Dock now reads db3.app.json to create project processes, validates referenced package scripts and uses development commands where provided. Apps without a profile retain the conventional fallback. The Starter profile describes web, queue, scheduler, database and migration needs without storing environment values. Dock’s 87 tests, generator tests, packaged-consumer checks and documentation tests passed. A separate merged k3s Starter recipe ran in a fresh namespace: application and database health passed, with a preStop delay added after rollout checks exposed dropped requests. The checked-in recipe is a tested single-node deployment, not a general hosting guarantee."
+			},
+			{
+				"title": "db3.ai Cloud · test enrollment, release readiness and rollback through an agent",
+				"detail": "Merged deployment machinery lets an in-cluster agent enroll a machine, report capacity and reconcile a release’s processes. The recorded real-node pilot deployed the Starter, updated its environment, rejected a bad image and recovered from a crashing web process while the previous healthy release kept serving. It also tested removing and restoring a scheduler. The pilot’s environment update returned 200 for all 160 in-cluster requests observed. API, rendering and disposable-database tests passed. Later enrollment UI adds a short-lived single-use connect code and explicit environment selection, with 114 tests and a browser exchange/heartbeat check. These are implemented and tested paths; the controlled pilot does not establish arbitrary customer-app reliability."
+			},
+			{
+				"title": "db3.ai Cloud · add a pinned source-build path with bounded evidence",
+				"detail": "The merged build path accepts a public GitHub repository and exact commit, fetches that revision, builds it with a digest-pinned Kaniko image and records the resulting image digest and logs. Deploying a build is scoped to its project and the machine that produced it. Forty deployment tests cover validation, isolation, terminal-state handling and digest requirements; rendered build objects passed server-side dry runs. The PR still identifies the live build as pending. That evidence establishes source implementation and checks, not a completed end-to-end build from a customer repository. Private-repository support and broader registry operation remain future work."
+			},
+			{
+				"title": "db3.ai Cloud · publish Google account access and privacy information",
+				"detail": "Google sign-in/sign-up is live with published Cloud branding and a live privacy policy. Existing password accounts connect Google from Account settings after signing in, rather than assuming an email match should merge identities. The initial implementation passed 98 tests, types, build and runtime checks; the final production handoff records successful build/runtime/deployment checks and one browser test passing on retry. This is a verified public authentication release, separate from the controlled k3s pilot and build-path evidence."
+			},
+			{
+				"title": "DOM Studio and GrowthScout · refresh sitemap dates and post-sync coverage",
+				"detail": "DOM Studio now calculates source-page dates during build/deployment and caches them, while database blog entries continue to refresh on sitemap requests. The deployed sitemap showed the corrected homepage date, all 255 source routes and stable dates across requests; nine SEO checks and the build passed. Scout separately deployed automatic sitemap-coverage refresh after Sync. After backing up and retiring an abandoned crawl record with no job, Sync completed its 250-page batch without crawl failures and refreshed the remaining candidates. Live API, worker pools and scheduler were checked. One test timeout passed on retry; the batch result is not a claim that every candidate was processed."
+			},
+			{
+				"title": "GrowthScout · plan a conservative Search Console issue lifecycle",
+				"detail": "The draft integration plan creates issues only from explicit actionable Google evidence, prioritizes rechecking existing issues and resolves the exact finding only after a successful check confirms recovery. Failed or incomplete responses remain unverified; older responses must not reopen resolved findings. Intentional exclusions, valid canonical alternatives, new pages and zero impressions do not automatically become faults. Page-by-page inspection and API coverage limits shape the proposed sampling and quota strategy. Daily sync and a 48-hour freshness window are draft defaults requiring validation. This is planning work; implementation has not started."
+			},
+			{
+				"title": "Willbo Calendar · extract and validate a standalone local runtime",
+				"detail": "A separate local repository now contains the Vue/Express application, its schema and sign-in code, using the published DOM Studio package. The client build and nine synchronization tests passed. A temporary database migration/import and local API/sign-in checks exercised the portable data path, then the test resources were removed. The extracted runtime still carries legacy assumptions rather than implementing the generalized API design recorded earlier. No cutover happened: the existing service remains live, and deployment still needs its own database and OAuth client plus a fresh export before switching writes. The commit is local with no remote configured."
+			},
+			{
+				"title": "Personal site · build a local AI engineering publication and define the course split",
+				"detail": "The local /news publication adds four topics, search, RSS, existing guides and repository/video support, with proposed experiments explicitly labelled. Seven tests, the build and browser checks passed; the changes remain uncommitted and undeployed. The fuller editorial direction calls for examples tied to exact revisions, dependencies, test evidence and recording briefs, but that verification library is not yet built. Course planning separates a beginner path using existing coding tools from an advanced path building a downloadable agent harness. The harness, chapter releases and automated publication pipeline remain proposed deliverables."
+			}
+		]
+	},
+	{
+		"slug": "week-2026-10-19",
+		"date": "2026-10-25",
+		"kind": "weekly",
+		"period": "19–25 October 2026",
+		"title": "Make shared machinery inspectable",
+		"summary": "Shared editor and CLI contracts, stronger execution evidence and more useful operational views advanced across projects, with prototypes and deployment boundaries kept visible.",
+		"projects": [
+			"GrowthScout",
+			"db3 Framework",
+			"DOM Studio",
+			"db3.ai Cloud",
+			"Dock",
+			"Willbo Calendar",
+			"Chalkboard",
+			"Neon",
+			"Personal site"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Vue",
+			"Monaco",
+			"CLI",
+			"Vitest",
+			"Docker",
+			"GitHub Actions",
+			"OpenAPI",
+			"WebRTC",
+			"Realtime",
+			"Background jobs"
+		],
+		"paragraphs": [
+			"This week Steve’s projects reduced duplicated machinery and made more of its behavior inspectable: source and canvas share editing semantics, commands share a contract, and release and test results identify what actually ran. The daily notes cover all seven dates selectively. Missing Computer History, some repository-history timeouts and omitted private work mean this remains a supported selection, not a complete activity log."
+		],
+		"highlights": [
+			{
+				"title": "DOM Studio · converge visual editing on shared document contracts",
+				"detail": "Canvas/code text synchronization grew into model-owned formatting, shared session and geometry composables, and one designer foundation for Social, poster and frame tools. Image controls, selection, locks, rulers and resize pins reuse those contracts. Component guides and generated API/type references make the same interface easier for coding agents to consume. The recorded checks span core tests, strict types, builds and browser interactions. Worker deployment was verified Saturday; later merges, including Sunday’s Hand-tool repair, retain their own delivery limits."
+			},
+			{
+				"title": "GrowthScout and Framework · improve feedback without confusing test environments",
+				"detail": "Scout progressed from a partial VM setup to manual and then main-push worker CI, with scoped volume cleanup. Framework merged four-worker App tests and ultimately kept all public-repository checks on hosted Ubuntu. Scout also completed a local Mac/Linux distributed run. These results differ in revision, coverage and runner resources, so their durations are observations rather than one interchangeable benchmark. Sunday’s first shared CLI increment passed focused and packaged-consumer checks locally; the visual manager remains deferred."
+			},
+			{
+				"title": "GrowthScout · expose economics and simplify operational actions",
+				"detail": "Deployed economics views separate period usage and receipts from projections, retain visible totals and flag incomplete calculated costs. Admin pause recovery handles missing or subscription-free provider records while preserving the distinction between application pause and provider cancellation. Sunday’s planner release gives article-plan discussion one dialog destination. Earlier SQL-bounded Site Health querying and persistent Live Scout navigation were separately verified on experiment branches, without implying they reached production."
+			},
+			{
+				"title": "db3.ai Cloud, Dock and Willbo · turn product direction into bounded contracts",
+				"detail": "Cloud gained local discovery, an OpenAPI inventory contract and agent setup guidance, while remaining unable to provision or host apps. Willbo’s committed API/data design specifies concurrency, idempotency, queued synchronization and hosting acceptance criteria. Dock’s revision-aware Code Map remains a proposal: inferred source relationships must be distinguishable from observed execution. These artifacts make the next slice reviewable; none establishes a shipped deployment platform or collaborative code map."
+			},
+			{
+				"title": "Chalkboard · test direct voice-model board control locally",
+				"detail": "The tutor prototype moved from delegated drawing through a second model to direct Realtime functions, with validated board actions, replay and event export. A silent WebRTC check observed a direct board_write call and the prepared lesson completed. The screenshot shows that prepared lesson, not a verified spoken session. Microphone conversation, speech/drawing timing, recording and deployment remain unproven."
+			},
+			{
+				"title": "Framework learning and personal site · connect explanations with evidence",
+				"detail": "The Learn catalogue and 19-video recording plan connect three Notes-based paths to written guides, with a three-video pilot before full production. They are learning and recording artifacts, not published videos. The CV’s morning release was checked live; later five-page print refinements were checked locally. Neon’s attributed upstream snapshot became publicly accessible, with its history-import limitation and existing dependency mismatch recorded rather than hidden."
+			},
+			{
+				"title": "GrowthScout · identify what model and measurement experiments still need",
+				"detail": "Attribution tests added concrete isolated coverage without proving live provider receipt or revenue reconciliation. The gateway probe stopped at HTTP 403, leaving model execution and charges unverified. Local-model feasibility work calls for a small background-text pilot, separate image/embedding routing and measured quality and cost before hardware commitments. The week’s useful lesson is to preserve unknowns in the interface and ledger instead of filling them with a plausible success claim."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-25",
+		"date": "2026-10-25",
+		"kind": "daily",
+		"title": "Give each action one owner",
+		"summary": "A shared db3 CLI increment, one planner chat destination and a repaired iframe keyboard lifecycle made ownership clearer across Framework, Scout and DOM Studio.",
+		"projects": [
+			"db3 Framework",
+			"GrowthScout",
+			"DOM Studio",
+			"db3.ai",
+			"Photo Frame Dashboard"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Node.js",
+			"CLI",
+			"Background jobs",
+			"Docker",
+			"Vue",
+			"iframes",
+			"Keyboard events"
+		],
+		"paragraphs": [
+			"Sunday made ownership more explicit: shared commands resolve to the service that runs them, article-plan discussion has one destination, and a temporary Hand tool ends when its keyboard gesture ends. Steve’s projects also gained a checked cleanup and a useful demonstration of where prototype interactivity stops short of persistence."
+		],
+		"highlights": [
+			{
+				"title": "db3 Framework and GrowthScout · implement the first shared CLI increment",
+				"detail": "The db3 entry point now exposes queue and scheduler commands, with queue:work and scheduler:work aliases, shared option validation, help, JSON command discovery and orderly worker shutdown. Scout’s db:backup command queues its existing backup job, with backup as a shortcut. Existing production console paths remain. Local Framework and Scout commits passed 1,121 Framework tests, 35 Scout tests, 29 Starter tests, packaged-consumer checks, builds, naming and Docker checks. An optional Sentry upload failed on sandbox networking. The broader CLI/developer-manager plan is documented, but browser/Electron management remains deferred. This increment is locally committed and not deployed."
+			},
+			{
+				"title": "GrowthScout · keep article-plan discussion in the dialog’s AI chat",
+				"detail": "Content-plan cards no longer expose a separate Article idea chat link. Discussion stays in AI chat inside the article-plan dialog, reducing competing destinations for the same work. Seventy-one focused tests, types, conventions and desktop/mobile checks passed before the change was pushed and deployed. The matching CI run passed 4,067 tests with two skipped; production health, workers and the actual planner interaction were verified. The old card link is absent and the dialog chat opens correctly, with rollback retained."
+			},
+			{
+				"title": "DOM Studio · release temporary canvas panning across iframe focus",
+				"detail": "The merged designer fix forwards Space keyup from artboard iframes as well as keydown. Previously, selecting or dragging inside an artboard could leave Hand active because the parent editor never received the release. Choosing Pointer or Hand explicitly now ends the temporary hold. If keyup is lost outside the window, a later canvas pointer action clears the hold after key repetition has stopped for two seconds. The PR reports Chromium reproduction on the old code and passing checks for normal release, missed release, explicit switching and a deliberately selected Hand tool. Merge is verified; live deployment was not established."
+			},
+			{
+				"title": "db3.ai · remove obsolete containers while retaining data and rollback",
+				"detail": "The cleanup removed a retired application’s remaining container and unused network, plus stopped containers from previous db3 releases. Data volumes and rollback files were retained, and db3, documentation and Scout health checks passed. A stale edge route remains blocked on access. Separately, the proposed docs consolidation would package generated Framework documentation with the main site while retaining its source in the Framework repository. That build/routing change has not been implemented; sharing a public domain does not mean the two apps already share a server."
+			},
+			{
+				"title": "Photo Frame Dashboard · verify the limits of an interactive prototype",
+				"detail": "The upstream dashboard was built and run locally, and a browser check confirmed that an event disappears after refresh. Calendar views, lists, weather, smart-home controls and usage figures are mock interactions without a backend or persistent storage. No calendar-provider connections are built in. This establishes a visual starting point rather than an operational household dashboard; durable data, live integrations and persistence remain implementation work. The source task closed its testing tab and deliberately left the local preview available for review."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-24",
+		"date": "2026-10-24",
+		"kind": "daily",
+		"title": "Prove the execution path",
+		"summary": "DOM Studio deployed through its worker and merged agent-readable component docs; Framework settled on hosted CI, while Scout completed local distributed tests across macOS and Linux.",
+		"projects": [
+			"DOM Studio",
+			"db3 Framework",
+			"GrowthScout"
+		],
+		"technicalTags": [
+			"GitHub Actions",
+			"Docker",
+			"Linux",
+			"Vitest",
+			"TypeScript",
+			"Vue",
+			"SSR",
+			"JSDoc",
+			"API documentation",
+			"Distributed testing"
+		],
+		"paragraphs": [
+			"Saturday supplied evidence for several paths that had previously stopped at setup or design. Steve’s projects exercised a real worker deployment, a mixed-platform test run and documentation that agents could consume without first reading component internals. The final CI arrangement also reflects which execution environment fits each repository."
+		],
+		"highlights": [
+			{
+				"title": "DOM Studio · complete the worker deployment handoff",
+				"detail": "The worker-routing PR merged and its automatic production deployment passed on the intended DOM Studio runner. The live health endpoint returned ok: true. This closes Friday’s gap between an online runner and an activated deployment workflow. Scout’s runner remained healthy, temporary setup credentials were removed, and npm publishing still uses GitHub-hosted infrastructure. This verifies that deployment revision; it does not establish that changes merged later in the afternoon were already live."
+			},
+			{
+				"title": "DOM Studio · give agents packaged component contracts and a shared guide source",
+				"detail": "The merged Data Grid pilot uses one Markdown guide for the rendered documentation page and package output, with markers that insert live examples. Package generation now emits references for all 139 public components, including typed props and defaults, events, slots, exposed methods and related types. Generated declarations add listener, slot and exposed interfaces; strict TypeScript checks cover the result. In the reported same-task agent experiment, two documentation runs took 5.2 and 4.6 minutes versus the earlier library run’s 10.5 minutes, with substantially less source reading. That is a small task-specific observation, not a general productivity guarantee. Package smoke, client/server builds and release checks passed. Desktop/mobile SSR checks retained known example-data hydration warnings. Merge and package-build verification do not prove npm publication or live delivery."
+			},
+			{
+				"title": "db3 Framework · settle public-repository CI on hosted Ubuntu",
+				"detail": "A manual Framework run first completed on the ARM64 worker in 5m44s, alongside a passing hosted run. That temporary route was then removed: the merged final workflow sends push, pull-request and manual checks to standard GitHub-hosted Ubuntu, retaining four-worker App tests and cancellation of superseded runs. The complete PR suite passed in 8m49s and Codacy passed. Framework’s worker registration was removed. The recorded decision favors the hosted execution boundary for the public repository while reserving the existing worker for the private projects; the earlier successful worker run is not the final configuration."
+			},
+			{
+				"title": "GrowthScout · complete distributed local testing with the Linux VM",
+				"detail": "The distributed runner now supports an isolated Linux profile rather than depending on the spare Mac being available. The completed run used eight local workers and three VM workers, passed 4,066 Scout tests with one existing optional sandbox test skipped, and took 3m52s. Source changes add a dedicated distributed-test image, configuration and cleanup checks; test containers and browsers were cleaned up. This is a local distributed result, not a GitHub Actions duration or a controlled comparison with Friday’s coverage runs. The integrated Scout and Framework changes remained on local main, unpushed and undeployed."
+			},
+			{
+				"title": "GrowthScout · define a bounded local-model evaluation before buying hardware",
+				"detail": "The source review found an existing custom endpoint seam, but a shared base URL also affects images and embeddings. A useful pilot therefore needs separate routing for selected background text tasks, plus checks for tool calls, structured JSON, streaming, quality, concurrency and cost reporting. The recommendation keeps current article generation, images and embeddings on their existing providers until measured results justify moving them. Model memory, context and simultaneous requests must be sized together; system RAM is not interchangeable with discrete GPU VRAM. This remained a feasibility assessment: no local model was installed, no hardware benchmark established production capacity, and no customer workload moved."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-23",
+		"date": "2026-10-23",
+		"kind": "daily",
+		"title": "Share the machinery, preserve the contract",
+		"summary": "Scout and Framework accelerated their test loops, DOM Studio consolidated its editors around shared document machinery, and a gateway probe kept transport success separate from cost-accounting proof.",
+		"projects": [
+			"GrowthScout",
+			"db3 Framework",
+			"DOM Studio"
+		],
+		"technicalTags": [
+			"Vitest",
+			"GitHub Actions",
+			"Docker",
+			"MariaDB",
+			"Redis",
+			"Code coverage",
+			"Vue",
+			"Monaco",
+			"AST",
+			"Rich text",
+			"API integration"
+		],
+		"paragraphs": [
+			"Friday reduced duplicated work in both the development loop and the products themselves. Steve’s projects gained faster verified tests, shared editor building blocks and more precise integration boundaries. The useful thread is reuse with evidence: shared infrastructure still needs isolated state, and a shared API shape does not establish correct billing."
+		],
+		"highlights": [
+			{
+				"title": "GrowthScout · run main-push checks on the worker and reclaim job state",
+				"detail": "The private worker moved from manual-only runs to approved main-push checks. Eight Vitest workers completed a coverage run in 6m28s versus the earlier two-worker run’s 10m26s; these are observed runs, not a controlled performance guarantee. Run-specific MariaDB volumes and a completion hook replace persistent test storage. After the first automatic push run passed, the worker had zero containers and zero Docker volumes. The result covered 574 passing test files, with one skipped. Correcting the Codacy project name also produced a confirmed coverage receipt; dashboard processing was not independently verified. Scout tests exercise its framework snapshot, not the canonical Framework suite."
+			},
+			{
+				"title": "db3 Framework · merge four-worker App tests with real persistence intact",
+				"detail": "App tests now default to four Vitest workers, retaining isolated runtimes, unique SQL databases and Redis prefixes, plus a serial diagnostic override. The local full coverage suite passed 1,075 tests in about 70 seconds; earlier one- and two-worker runs took 219 and 125 seconds. Those comparisons included a revision difference, so they indicate the benefit rather than establish an exact benchmark. Merged-main Ubuntu CI passed in 5m54s, with the App step at 1m27s. The packed consumer and workspace checks remain. Separately, a locally committed auth contract test verifies targeted session revocation, continued authentication for other sessions and cross-account rejection through real persistence; it was not pushed or implied part of the merged change."
+			},
+			{
+				"title": "DOM Studio · make the document model own rich-text changes",
+				"detail": "Merged richText machinery replaces browser-dependent execCommand markup for formatting and structural edits. It reads inline content into pieces, applies range and mark operations, rebuilds DOM while preserving attributes, and reconciles the result into editor operations. Canvas and code selections use the same mark logic, so unbolding part of a run has one meaning in both views. Plain typing within a text node stays native to preserve input methods and phone keyboards. The PR reports 30 core tests, a passing build and 25 canvas cases comparing edit DOM, live code, saved code and final canvas, plus code-panel checks. This is merged implementation with recorded checks; a public deployment was not established."
+			},
+			{
+				"title": "DOM Studio · consolidate Social, poster and frame tools around one editor",
+				"detail": "Session ownership, code synchronization, inline text and layout geometry became exported designer building blocks. Social Studio now opens posts as designer files with editable source, shared selection and format resizing from the last edited design to avoid drift. Poster and social-card routes subsequently moved onto that studio, removing the separate PosterStudio; their versioned storage keys do not automatically reopen the old format. Shared geometry supplies multi-select, align and distribute, while common controls add lock/hide, rulers, image fitting and filters, and resize pins. The Frames demo and button typography also reuse shared components. The PRs report focused core/poster/frame checks, builds and browser interactions. Documentation includes composable examples; merged source does not establish npm publication or live delivery."
+			},
+			{
+				"title": "DOM Studio · prepare a worker route without activating production deployment",
+				"detail": "A separate runner is online, starts at boot and completed a release-history workflow. An open PR routes deployment and release-history jobs to it, while npm trusted publishing stays on GitHub-hosted infrastructure. The production-routing PR remains unmerged; later deployment workflows failed, so runner registration and a successful history job are not evidence of a successful production rollout. Scout’s runner remained healthy. The next activation remains a separate approval and verification step."
+			},
+			{
+				"title": "GrowthScout · create an isolated gateway probe and expose the accounting gap",
+				"detail": "A committed local smoke-test script reached Vercel AI Gateway, which returned HTTP 403 because the account lacked a required billing prerequisite. Model execution, usage and request charges therefore remain unverified. The probe leaves normal Scout provider settings and AI history untouched. Syntax, types and naming checks passed; the full gate had a migration-test timeout that passed in isolation, not a full-gate pass. The architectural review also found that non-OpenAI agent turns lack complete cost tracking. A website-level model choice must pin provider/model identity to the run and persist each turn’s charge; changing the URL or adding a creator/model prefix cannot establish correct cost settlement. The experiment is local and undeployed."
+			},
+			{
+				"title": "GrowthScout · handle retained billing customers without subscriptions",
+				"detail": "The admin pause flow now accepts a retained customer record with no billable subscriptions after checking the provider state. That complements Thursday’s handling of missing provider records. The change reached production, with 3,946 local tests, a passing CI rerun, and matching public release and readiness identities. The specific test site was paused only in the local environment; deploying the capability did not itself change that site’s production state."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-22",
+		"date": "2026-10-22",
+		"kind": "daily",
+		"title": "Make control and cost visible",
+		"summary": "Scout shipped a clearer economics grid and proved its Linux CI worker; DOM Studio connected canvas and source editing, while Chalkboard tested direct voice-model control of a teaching board.",
+		"projects": [
+			"GrowthScout",
+			"DOM Studio",
+			"Chalkboard",
+			"db3.ai Cloud",
+			"Willbo Calendar"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Vue",
+			"Monaco",
+			"WebRTC",
+			"Realtime",
+			"Function calling",
+			"Docker",
+			"GitHub Actions",
+			"ARM64",
+			"MariaDB",
+			"AST",
+			"Cloudflare"
+		],
+		"paragraphs": [
+			"Thursday gave Steve’s projects more visible control surfaces: what AI work costs, which source text a canvas selection represents, where tests execute, and how a voice tutor changes its board. The day included verified Scout releases and a working CI run, alongside local prototypes and explicitly unfinished Cloud designs."
+		],
+		"highlights": [
+			{
+				"title": "GrowthScout · deploy period economics and persistent website totals",
+				"detail": "The admin economics view now separates selected-period AI usage and receipts from the forward monthly estimate. Website addresses and Actions make each row usable; an organization can expand to website-level costs. A later release keeps the total visible below scrolling rows, with filters affecting the rows while the total still covers all current websites. The implementation flags missing calculated AI costs, so tracked usage and projections remain lower bounds rather than a reliable profit figure. Provider credit top-ups are kept distinct from consumption. Local gates and production builds passed; the sticky-total increment recorded 3,944 passing tests. Public release IDs, API readiness and the live grid were verified separately. Its push-triggered GitHub check failed before executing steps."
+			},
+			{
+				"title": "GrowthScout · recover an admin pause when provider billing records are absent",
+				"detail": "The deployed admin flow can pause a verified orphaned website even when its saved billing identifiers no longer resolve in the configured provider account. The final change passed 3,945 local tests, and the paused state was checked in both the live admin grid and database. Historical records are retained. Pausing blocks new AI work; a request already sent to a provider may still finish and incur cost. This is an application pause, not proof of a provider-side subscription cancellation."
+			},
+			{
+				"title": "GrowthScout · prove the ARM64 worker with a manual CI run",
+				"detail": "The Ubuntu 24.04 worker now has an enabled runner service and Docker, and a manual Actions run completed with 3,942 tests passing and two skipped, plus build and migration checks. CI uses a multi-platform MariaDB image; chat-date assertions were made locale-aware. A failed Codacy upload remains visible without changing the result of passing tests. Push and pull-request jobs still use GitHub-hosted runners: only explicit manual runs select the persistent worker. This replaces Tuesday’s partial runner setup with an observed end-to-end result, without claiming that every later release passed hosted CI."
+			},
+			{
+				"title": "DOM Studio · synchronize text and selection between canvas and code",
+				"detail": "The merged designer changes preview active canvas typing in Monaco using a cloned document, exporting only when text changes and at most once per animation frame. Undo history and saving still receive the final edit, rather than each preview. Source-offset mapping handles entities and folded whitespace; code selections highlight corresponding canvas text through the CSS Custom Highlight API without moving focus. Formatting selected code wraps only the relevant text runs and rejects selections crossing block markup. Poster and Social studios reuse the inline-edit session, while read-only HTML views update their model directly because Monaco refuses executeEdits there. PR evidence records 29 editor-core tests and Chromium checks; the poster increment also passed its client build. These changes merged, but no live deployment was independently established."
+			},
+			{
+				"title": "DOM Studio · turn the homepage into working product demonstrations",
+				"detail": "A merged homepage revision gives products their own scrolling sections, with desktop Social Studio loading the real editor near the viewport and smaller screens retaining the picture. Embedded editor shortcuts are scoped to its own focus or pointer region. Mobile demos now render in themed iframes so viewport-sized components fit the phone frame; registering drawer elements before mounting avoids leaving them unupgraded after a document move. Bottom sheets transition the translate property used by Tailwind v4, restoring their slide animation and visible reply box. Document toolbar changes preserve editor focus on button clicks. The PRs report desktop/mobile, light/dark, build and focused interaction checks. These are merge and test results, not verified public-site delivery."
+			},
+			{
+				"title": "Chalkboard · replace delegated drawing with direct voice-model functions",
+				"detail": "A new local tutor prototype combines a prepared 936 ÷ 4 walkthrough, learner pen, replay and timestamped board-event export. The first voice architecture delegated drawing through another model. A later committed revision switches to a Realtime model that emits board functions directly; the browser renders each completed action and returns its result. The tutor owns the board while connected, with learner drawing disabled and list/erase operations for individual marks. A silent WebRTC test received board_write directly, and the prepared lesson still completed. Full microphone conversation and spoken drawing timing remain untested; removing a model handoff does not guarantee synchronized speech and strokes. Audio/video recording and deployment remain future work.",
+				"screenshots": [
+					{
+						"src": "/images/work-stream/2026-10-22-chalkboard.jpg",
+						"alt": "Chalkboard’s completed long-division example showing 936 divided by 4, lesson steps, replay and tutor controls.",
+						"caption": "The prepared example lesson, captured during Thursday’s local prototype work. This illustrates the board and replay interface, not a verified spoken tutoring session.",
+						"width": 1939,
+						"height": 1156
+					}
+				]
+			},
+			{
+				"title": "Willbo Calendar and db3.ai Cloud · specify approval and hosting boundaries",
+				"detail": "The committed calendar design now records the exact members whose approval a review requires, supporting more than two adults without hard-coded names. It still assigns one primary adult per child per day; split-day care needs a time-segment model. A separate committed hosting contract proposes automatic app subdomains activated after a healthy publish, stable internal project IDs, verified domain changes and matching OAuth callbacks. Cloud’s broader direction separates customer-facing managed apps from operator-facing machines, starting with observed node health, scoped storage and one complete build/update/rollback path. These are design changes and acceptance criteria. Cloud still lacks machine enrollment, provisioning and deployment; a second machine alone does not make Scout highly available."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-21",
+		"date": "2026-10-21",
+		"kind": "daily",
+		"title": "Connect the interface to a reliable handoff",
+		"summary": "Cloud gained an agent-readable inventory contract, DOM Studio recorded direct text-editing and save changes, Neon became publicly accessible, and CV delivery kept live and local revisions distinct.",
+		"projects": [
+			"db3.ai Cloud",
+			"DOM Studio",
+			"Neon",
+			"GrowthScout",
+			"Personal site"
+		],
+		"technicalTags": [
+			"OpenAPI",
+			"REST API",
+			"Vue",
+			"Monaco",
+			"AST",
+			"PHP",
+			"Git",
+			"CI/CD",
+			"Attribution",
+			"Automated testing"
+		],
+		"paragraphs": [
+			"Wednesday made several handoffs more explicit: agents can discover Cloud’s current API, designer edits reach project files, and an upstream source snapshot has a public home. Steve’s CV work also separated a verified live release from the more substantial print refinements that followed locally."
+		],
+		"highlights": [
+			{
+				"title": "db3.ai Cloud · expose the implemented inventory API to coding agents",
+				"detail": "A discovery document at /.well-known/db3-cloud points to an OpenAPI 3.1 contract and setup guide, also linked from the Cloud portal. The contract describes five existing inventory operations rather than advertising future deployment endpoints. The guide explains organization membership, app activation, browser-session authentication and same-origin writes; scoped Codex authentication remains unimplemented. A separate first-app milestone defines the proposed path through isolated builds, preview hosting, publication, status and rollback. Eight focused API tests, type checking and the production build passed. This is local discovery and documentation work: Cloud still records infrastructure plans and cannot build or host an app, and nothing was deployed."
+			},
+			{
+				"title": "DOM Studio · carry canvas text edits through to source and file saving",
+				"detail": "Wednesday’s committed source adds in-place editing for literal text on the canvas. Finishing an edit reads the DOM back into document operations, preserves existing text-run IDs and translates new formatting into semantic inline elements. The patch exporter joins running text without inserting line breaks, preserving spaces around formatted words. Data-bound text remains in the Data panel. Follow-up changes keep a thin selection outline while editing and let Space and Backspace reach Monaco instead of triggering designer shortcuts. Save and Cmd/Ctrl+S finish active text edits and apply pending code before writing the project file. These mechanisms are supported by the dated source changes; no fresh test, browser or live-deployment result was established for this increment."
+			},
+			{
+				"title": "Neon · publish a traceable snapshot of the upstream release",
+				"detail": "The GitHub repository was synchronized to Bitbucket’s releases 5.1.3 source, with upstream attribution in its description and README. An older 200 MB file prevented importing the complete history, so the sync uses a single source-snapshot commit and records the exact upstream revision. Fourteen changed PHP files passed syntax checks; Composer still reports an existing upstream lockfile mismatch. Unfinished local work was preserved. Public visibility and access to the synchronized main commit were independently verified through unauthenticated GitHub and Git access. This establishes source publication, not a deployed application or a clean dependency-validation result."
+			},
+			{
+				"title": "GrowthScout · verify attribution behaviour with 38 isolated tests",
+				"detail": "Four focused test files passed, covering first-touch attribution preservation, registration-intent deduplication and retries, consent eligibility, and trial-conversion payload and transport handling. Transport was mocked: these checks made no production or provider calls and incurred no charges. The database-backed signup-funnel test was excluded because its fixture requires schema provisioning. Persistence across the real signup boundary, live consent configuration, provider receipt and paid-conversion attribution therefore remain unverified. This adds concrete evidence to Tuesday’s measurement audit without turning isolated test success into paid-traffic readiness."
+			},
+			{
+				"title": "Personal site · ship the CV update, then refine the five-page print edition locally",
+				"detail": "The morning CV changes and subsequent project-range wording reached main, passed Pages build/deploy workflows and were checked on the live page. Later work added GrowthScout as the sixth selected project, named ongoing Framework and DOM Studio work, and linked supporting product and case-study evidence. Removing the print-only CTA brought the PDF from six pages to five; the project grid, recognition section and clickable GitHub link were checked in the rendered document. Further styling retained a flat page background and white print output. Those later revisions passed local builds and diff checks, with every PDF page inspected; they were not established as published. The generated PDF itself remained local."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-20",
+		"date": "2026-10-20",
+		"kind": "daily",
+		"title": "Make the next step executable",
+		"summary": "A calendar API contract, revision-aware Dock proposal and recording plan made future work concrete; CI setup and measurement checks exposed the remaining verification gaps.",
+		"projects": [
+			"Willbo Calendar",
+			"Dock",
+			"db3 Framework",
+			"GrowthScout",
+			"Personal site"
+		],
+		"technicalTags": [
+			"OpenAPI",
+			"REST API",
+			"MariaDB",
+			"OAuth",
+			"PKCE",
+			"Idempotency",
+			"Background jobs",
+			"WebSockets",
+			"Docker",
+			"Linux",
+			"GitHub Actions",
+			"ARM64"
+		],
+		"paragraphs": [
+			"Tuesday turned several broad directions into inspectable next steps: an API contract, a bounded code-map pilot, a recording sequence and a Linux CI environment. Steve’s work also clarified where source support ends and operational proof still has to begin."
+		],
+		"highlights": [
+			{
+				"title": "Willbo Calendar · commit a standalone API and synchronization design",
+				"detail": "A new local repository contains a versioned OpenAPI contract with 40 operations, a scoped data model and a staged cutover plan. The design requires If-Match revisions to reject stale writes and Idempotency-Key support for retried mutations. A database transaction saves the calendar change and an outbox item together; a worker reconciles Google Calendar asynchronously, without rolling back a saved edit when Google fails. Native authentication uses PKCE and rotating refresh tokens. The specification parses and its references resolve. This is a committed design baseline, not an implemented service or migration. Cloud can record a planned database resource but cannot provision it yet."
+			},
+			{
+				"title": "Dock · define a revision-aware Code Map pilot",
+				"detail": "The source review recommends a development-only responsibility index connecting screens, routes, services, models, jobs and tests. Dock would own navigation, preview and review controls; the existing Routes graph remains the runtime view. Start with the Framework Starter, then map Scout’s Site Health journey before attempting an application-wide graph. Connections inferred from source must remain distinct from observed requests, queries and jobs. Repository revision and working-tree state would identify stale links and proposals. Collaboration would add persisted comments and presence through an authenticated service while keeping Dock’s process executor loopback-only. This was read-only design work: no map implementation or tests were produced."
+			},
+			{
+				"title": "db3 Framework · prepare 19 videos and restore the local learning preview",
+				"detail": "The recording plan specifies an opening, on-screen lesson, concrete end state, duration and written-guide link for each video: eight starter lessons, six AI-feature lessons and five coding-agent lessons, all extending the Notes project. A three-video pilot precedes recording the complete course. Counts and durations were checked against the outlines. Separately, moving the docs server to the existing proxy’s port restored the local HTTPS Learn catalogue, verified in a browser. The catalogue and production plan entered a local commit that afternoon; that commit alone does not establish publication. No videos or companion checkpoints were published in the recorded work."
+			},
+			{
+				"title": "GrowthScout · begin an isolated Linux CI worker without switching the workflow",
+				"detail": "The chosen architecture puts an ARM64 Ubuntu VM under UTM on the spare Mac, with Docker Engine and the Actions runner inside Linux. That preserves the workflow’s MariaDB service-container model; a native macOS runner would not satisfy that requirement. SSH access was established, and the ARM64 runner download passed checksum and startup checks. Setup stopped when the reached guest reported Ubuntu 20.04.5 despite the installer image identifying as 24.04.5. Confirming the intended VM and OS remained necessary. No runner was registered, the workflow was unchanged, and neither Docker readiness nor a successful CI job was established."
+			},
+			{
+				"title": "GrowthScout · audit the path from acquisition to collected revenue",
+				"detail": "A source-based measurement checklist traced first-touch attribution through signup, verified trial state, onboarding milestones and Stripe billing reconciliation. It found a meaningful gap: first completed article requires joining saved records because there is no dedicated lifecycle event. Trial start, first payment and renewal must remain separate outcomes; founder-created output cannot establish customer activation. Missing attribution stays unknown rather than being labelled direct. The preparation supports a cohort check, but live tracking and end-to-end delivery remain unverified. No advertising spend or campaign launch followed from this audit."
+			},
+			{
+				"title": "Personal site · verify the revised printable CV",
+				"detail": "React was added to the main stack, with Docker and Linux under infrastructure. The three-time Apprentice of the Year result stays in its apprenticeship context rather than appearing twice. The site build passed and the updated six-page A4 PDF was visually checked. These are local CV and document changes; publication was not established."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-19",
+		"date": "2026-10-19",
+		"kind": "daily",
+		"title": "Keep the interface connected to the evidence",
+		"summary": "Scout gained a bounded health API and persistent voice navigation; db3.ai shipped repository links, while local courses and designer touch controls kept their delivery limits explicit.",
+		"projects": [
+			"GrowthScout",
+			"db3 Framework",
+			"db3.ai",
+			"DOM Studio"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Vue",
+			"SQL",
+			"MariaDB",
+			"REST API",
+			"Cursor pagination",
+			"Realtime",
+			"Vite",
+			"CI/CD"
+		],
+		"paragraphs": [
+			"Monday improved the connection between an interface and its underlying work: voice survives navigation, health results can be queried without loading the full collection, and documentation points readers towards the source. Steve’s projects also gained a reviewable learning path and more usable research artifacts."
+		],
+		"highlights": [
+			{
+				"title": "GrowthScout · bound site-health issue queries in SQL",
+				"detail": "The first API increment applies filters in SQL and returns at most 100 lightweight issue occurrences, a total for the complete filtered set and a continuation cursor. Detailed evidence stays behind the existing issue-detail endpoint. Fourteen integration tests, types and conventions passed. Against 27,000 synthetic issues in disposable MariaDB, the first two pages took 83ms and 72ms; these are local observations, not production latency promises. The change is committed and pushed on a separate branch. No caching or UI change shipped, and the current screen still uses its slow all-issues summary request."
+			},
+			{
+				"title": "GrowthScout · preserve voice and drafts across application navigation",
+				"detail": "A page allowlist had hidden the widget and ended voice when navigating to Organisation. The experiment now keeps the widget, connection and draft message alive across navigation while excluding account and billing screen contents from AI context. A real voice session navigated there and back, and desktop/mobile review plus 30 tests, types, conventions and build passed. The fix remains on the experiment branch, not merged or deployed. Persistent UI ownership does not grant the model access to excluded screens."
+			},
+			{
+				"title": "GrowthScout and db3 · define the missing beta lifecycle before release",
+				"detail": "Source review identified the framework feature-app lifecycle as a possible installation/enablement boundary for Live Scout. Scout still needs host boot/mount integration and selected-account beta access; the floating interface also requires a client mount point. The current experiment uses superuser checks rather than that isolation or a feature flag. Coordinated API/worker restart would be needed for production app changes. This remains a release proposal. The branch’s designer-preview/FAQ changes were committed and pushed after syntax, extraction and build checks; nothing was deployed."
+			},
+			{
+				"title": "GrowthScout · verify the competitor library’s search and filters",
+				"detail": "The existing 100-record ad library was opened for review and its search and platform filters exercised. Both platform filters returned 50 records, with links back to original evidence. This supplies the browser interaction check missing from Sunday’s handoff. It does not strengthen the research into proof of continuous ad delivery, effectiveness or a winning creative strategy. The local preview was deliberately left running for review by its source task."
+			},
+			{
+				"title": "db3 Framework · create a linked learning catalogue without implying released videos",
+				"detail": "A local Learn section contains course pages, syllabuses and links from every lesson to an existing written guide. Three paths reuse a Notes app: an eight-lesson starter, six AI-feature lessons and five lessons on coding-agent-assisted development. Proposed durations are recording outlines, not completed video material. The full documentation build and catalogue, AI syllabus and guide-navigation browser checks passed. The recommended next increment is a three-lesson starter pilot. All changes remain local and uncommitted; Learn is not deployed."
+			},
+			{
+				"title": "db3.ai · deploy source links and isolate the local stylesheet flash",
+				"detail": "The Framework card and footer now link to the public repository, verified on the live site after a successful deployment workflow. Separately, local server rendering preceded Vite’s JavaScript-inserted CSS, producing an unstyled flash. Moving the stylesheet link into the document head restored the local styled render and passed the build. The later source-link deployment and stylesheet handoff are distinct evidence: public link delivery is verified, but the public page already served CSS in its head, so this local diagnosis does not explain an alleged public-site flash."
+			},
+			{
+				"title": "DOM Studio · prepare touch-aware designer navigation",
+				"detail": "An open PR adds one-finger pan and two-finger midpoint zoom across canvas artboards, while preserving selected-layer dragging and native scrolling in Page mode. Selection guides retain a two-pixel on-screen width and touch handles use 20px targets. Tree selection scrolls its nearest container instead of jumping the whole page; the mobile toolbar becomes one horizontally scrolling row. The PR reports 28 editor-core tests, a passing build and touch-emulated iPhone/desktop browser checks. It remains unmerged, with no live deployment or physical-device verification established."
+			}
+		]
+	},
+	{
+		"slug": "week-2026-10-12",
+		"date": "2026-10-18",
+		"kind": "weekly",
+		"period": "12–18 October 2026",
+		"title": "Make execution and delivery inspectable",
+		"summary": "Agent lifecycle, organisation controls, staged document reading and designer tooling advanced across projects; live releases, prototypes and experimental measurements kept distinct evidence.",
+		"projects": [
+			"GrowthScout",
+			"db3 Framework",
+			"DOM Studio",
+			"db3.ai",
+			"Personal site"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Node.js",
+			"Vue",
+			"Redis",
+			"MariaDB",
+			"SQL transactions",
+			"Docker",
+			"WebSockets",
+			"Background jobs",
+			"CI/CD",
+			"Sentry",
+			"Stripe",
+			"Monaco"
+		],
+		"paragraphs": [
+			"This week Steve’s projects made more of the execution path visible: individual tool completion, background conversation state, trial expiry, release identity and source-preserving design edits. The daily notes cover all seven days selectively; unavailable Computer History and unrecorded activity still limit the review."
+		],
+		"highlights": [
+			{
+				"title": "GrowthScout and db3 · make image results and conversation state durable",
+				"detail": "The image tool now waits for a usable saved image or structured failure, and recovery reuses images and research. Independent calls can run concurrently, with per-tool completions recorded before the SDK resumes the model after the batch. Shared streaming consolidated chat, plans and Article Runs, separating running work from unread attention. Integrated Scout changes reached production midweek; Sunday’s further Redis/context changes were pushed without another deployment. Cancellation and ownership fencing remain correctness boundaries, not just UI state."
+			},
+			{
+				"title": "GrowthScout · ship organisation lifecycle controls with explicit payment boundaries",
+				"detail": "Pause/restart, paused transfer, multi-owner membership and assisted card-free trials reached verified releases. A transfer does not silently activate a website; expiry and credit quantity remain distinct limits. Invitations require acceptance before owner promotion. Live smoke tests establish that controls load and release identities match, while mocked Stripe coverage does not prove every payment flow. Targeted stale-linkage and cancelled-test-subscription repairs remain specific observed recoveries, not blanket billing guarantees."
+			},
+			{
+				"title": "GrowthScout · bound document reading and screenshot execution",
+				"detail": "The PDF reader progressed from one-shot extraction to preview, selected pages and explicit close, with a 25 MiB download ceiling and 32 KiB cumulative text budget per run. Scheduled cleanup handles expired/crash-leftover files while extracted excerpts remain in history. Screenshot work gained a 60-second deadline plus shutdown grace and cleanup. The document lifecycle joined the combined deployment; the original long screenshot delay was not explained merely by adding a deadline."
+			},
+			{
+				"title": "GrowthScout and db3 · connect diagnostics to identified releases",
+				"detail": "Sentry received grouped synthetic production errors, release/environment metadata and a verified email alert; later admission and tag handling fixes shipped with atomic queued-writer/occurrence persistence. Full-suite investigation distinguished a real completed-transaction cancellation defect from stale stubs and expectations. Historical incident causes remained qualified. A healthy deployed revision, passing targeted regressions and a real alert’s rendering are separate forms of evidence."
+			},
+			{
+				"title": "DOM Studio · consolidate editors and preserve source and layout intent",
+				"detail": "Grid work added opt-in pinning, editing, ranges, grouping and export. Shared editor documents and inverse operations brought canvas, poster and social cards onto common history and schema-driven controls. The shared designer and code view reached a verified VM deployment on Thursday; later merges added social templates, typography, resize-source stability, Monaco/Google Fonts, viewport modes and source-patching export. Later merges and package declarations do not establish a new npm release or deployment."
+			},
+			{
+				"title": "db3 Framework · publish Dock’s practical experience",
+				"detail": "Dock’s setup, project/terminal and server/route guides shipped with four public-safe demo screenshots and app-creation instructions. The release verified live pages/assets after 80 Dock tests, 76 documentation tests and full CI. Sunday confirmed that no additional Dock merge or deployment was needed. The app runs locally; its public documentation is the deployed surface. Portable Cloud Git projects and automatic error collection remain architecture proposals."
+			},
+			{
+				"title": "GrowthScout · distinguish test throughput from a controlled performance result",
+				"detail": "Friday’s 16m29s run with four timeouts did not demonstrate an optimisation. Saturday’s distributed command subsequently passed 3,912 tests with one skip in 2m49s, plus types and conventions. That successful run still used a different MariaDB version from CI and was not a controlled before/after comparison. Long individual keyword and page-rotation suites impose a lower bound that extra workers alone cannot remove."
+			},
+			{
+				"title": "GrowthScout and personal site · turn research and offers into reviewable artifacts",
+				"detail": "Local prototypes explored agreed plans, agency reports and voice interaction; Sunday verified local voice connection and background replies without resolving the original error. The ad library stores 100 source-linked records, not 100 proven winning ads. Unified credits, reusable client knowledge and a desktop edition remain proposals. The personal site’s modes and software-building offer reached a verified live revision, while db3.ai’s favicon remained local. Technical tags and clearly labelled Dock screenshots make the diary easier to inspect."
+			}
+		],
+		"closingParagraphs": [
+			"The remaining work needs the same precision: validate further queue/context changes before deployment, close the voice failure’s evidence gap, and test experimental scoring and report designs against real needs. I would keep the observed result and its limit beside each implementation claim."
+		]
+	},
+	{
+		"slug": "2026-10-18",
+		"date": "2026-10-18",
+		"kind": "daily",
+		"title": "Keep the evidence attached",
+		"summary": "Live Scout verified local voice and background replies, a 100-record ad library preserved its source limits, and framework and designer integrations crossed Git boundaries without implying deployment.",
+		"projects": [
+			"GrowthScout",
+			"db3 Framework",
+			"DOM Studio"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Redis",
+			"Background jobs",
+			"CI/CD",
+			"Vue",
+			"AI agents"
+		],
+		"paragraphs": [
+			"Sunday connected more of Steve’s experimental work to usable local workflows. The important boundary was what each check actually established: a connected voice session, a saved research record, a merged designer change or a pushed framework revision."
+		],
+		"highlights": [
+			{
+				"title": "GrowthScout · verify local Live Scout replies and expose real startup errors",
+				"detail": "Current main was integrated into the voice experiment, resolving queue routing and absent-context serialization. Billing rejection now appears immediately instead of leaving chat Waiting, and voice startup has explicit stages and timeouts. After local test access was enabled, normal chat and delegated background work returned successful replies. A fresh voice session connected and ended cleanly. The successive increments passed 34, 26 and 20 focused tests with types, conventions and builds. The final provider-message/code repair remains on the experiment branch; the reported original failure was not reproduced and production was untouched."
+			},
+			{
+				"title": "GrowthScout · build a source-linked competitor advertising library",
+				"detail": "A searchable local library contains 50 Meta ads and 50 Google creatives across ten adjacent brands, with dates, evidence links, available copy/previews and CSV export. UK coverage was an explicit assumption. Meta records were active with start dates over a month earlier; Google creatives appeared in archive windows at least 31 days apart. Neither proves continuous delivery or successful performance. All 100 unique IDs, dates, links, CSV rows and generated JavaScript were validated. Visual preview was blocked, so the library’s browser usability remains unverified; six ad concepts are research proposals."
+			},
+			{
+				"title": "db3 Framework and GrowthScout · push integrated queue and context work without a deployment claim",
+				"detail": "Both main branches were pushed and left clean. Framework source includes blocking Redis waits and durable agent-context records; Scout captures that revision alongside context recovery, candidate-checkpoint reuse and earlier local improvements. Framework GitHub checks passed on the exact pushed revision. Dock was already included in main, and its live public documentation still matched the previously verified release. No new deployment occurred: pushing runtime changes does not update the running services or publish a desktop installer."
+			},
+			{
+				"title": "DOM Studio · reconcile designer histories and repair tree-view presentation",
+				"detail": "A merged PR preserves five local designer commits alongside GitHub’s tree-view work, including source-patching Vue export, Canvas/Page modes and explicit device height. Its original PR reports a passing build and 28 editor-core tests. Tree density now maps to 24, 32 or 40px rows, while Finder-style hover and selected icons remain readable. Local and remote history reconciliation is verified; no new package or live deployment was established by these merges."
+			}
+		]
+	},
+	{
+		"slug": "2026-10-17",
+		"date": "2026-10-17",
+		"kind": "daily",
+		"title": "Prove the handover",
+		"summary": "Dock documentation and the personal-site modes reached production, Scout shipped atomic article admission, and a distributed test run passed while prototypes retained explicit limits.",
+		"projects": [
+			"GrowthScout",
+			"db3 Framework",
+			"DOM Studio",
+			"db3.ai",
+			"Personal site"
+		],
+		"technicalTags": [
+			"TypeScript",
+			"Node.js",
+			"MariaDB",
+			"SQL transactions",
+			"Background jobs",
+			"CI/CD",
+			"Sentry",
+			"Stripe",
+			"Vue",
+			"Monaco"
+		],
+		"paragraphs": [
+			"Saturday supplied concrete delivery evidence across Steve’s projects: live Dock guides, a published site revision and a successful distributed test run. The distinction between a working prototype, merged source and a verified release remained useful throughout."
+		],
+		"highlights": [
+			{
+				"title": "db3 Framework · publish Dock’s experience and practical guides",
+				"detail": "Recent Dock code was pushed to main, and all three guides covering setup, projects/terminals and servers/routes were deployed with screenshots and app-creation instructions. The release verified its live revision, pages and all four images after 80 Dock tests, 76 documentation tests and full GitHub CI passed. README and package links now point prominently to db3.ai and the documentation. This closes the earlier documentation delivery gap; it does not imply a new desktop installer or npm release."
+			},
+			{
+				"title": "GrowthScout · deploy atomic article admission and useful alert context",
+				"detail": "The transaction and Sentry fixes reached production after 46 tests, types, conventions and deployment checks passed. Preparation stays outside the broad website transaction; admission retains the queued writer and occurrence marker as one atomic unit, preserving duplicate and rollback protection. Live checks covered production health, article loading and deployed tag handling, with workers drained cleanly. Hosted Actions could not start because of account billing limits. Actual alert-email rendering still awaits a real alert; code inspection is not an inbox-delivery test."
+			},
+			{
+				"title": "GrowthScout · complete a distributed test run with its environment limits visible",
+				"detail": "A second Mac ran Node.js and MariaDB alongside the local distributed runner. The full command finished in 2m49s with 3,912 tests passed, one skipped, and passing types and conventions; no test workers remained. Runner and documentation changes are uncommitted. The second machine uses MariaDB 13.0.2, whereas CI targets 11.8.3, so parity remains unresolved. Keyword research and page rotation still take roughly 105 and 93 seconds respectively, limiting gains from extra workers. This is a successful run, not a controlled benchmark against Friday’s timeouts."
+			},
+			{
+				"title": "GrowthScout · improve writer context and document the hosted-blog workflow",
+				"detail": "Both article writers now receive compact saved brand context with empty fields omitted and logo references retained, preserving user-selected image styles. Forty focused tests, TypeScript and conventions passed; deployment was not established. Separately, the blog-host guide gained four example screenshots for address, DNS, connection checks and publication confirmation, each with captions, alt text and full-size links. Desktop/mobile review, 31 tests and the marketing build passed; an unrelated naming check still failed. These documentation and writer changes remained local."
+			},
+			{
+				"title": "GrowthScout · recover a pause when the test subscription is already cancelled",
+				"detail": "The local pause path had remained in pausing while retrying a quantity change against a cancelled Stripe test subscription. Recovery now completes the local pause without another Stripe write. Eighty-nine focused tests and conventions passed; TypeScript checking remains blocked by an unrelated Vitest import error. The code is uncommitted and requires the next local API restart. The observed local state repair does not establish production recovery or a payment-provider change."
+			},
+			{
+				"title": "DOM Studio · merge shared code editing and make viewport behaviour explicit",
+				"detail": "The designer PR merged Monaco-backed code views and Google Fonts support, using the shared editor contract for caret/layer selection and source highlighting. Its deployment workflow failed, so merge is the verified delivery boundary. Later local source changes distinguish pan-and-zoom Canvas mode from a scrolling Page iframe, expose editable screen height and show the 100vh boundary, and add semantic layer icons. These commits establish implementation; new browser verification, package publication and live delivery were not established for the later changes."
+			},
+			{
+				"title": "Personal site and db3.ai · ship the site modes and prepare a favicon",
+				"detail": "The personal site’s modes and software offer reached production, followed by a verified monochrome Professional theme, restored orbs and animated camera iris on the final revision. Successful deployment workflows and the live site corroborate delivery. Diary tags, screenshots and optional-comment guidance were also added locally during the day. Separately, db3.ai gained a favicon checked at several small sizes with a passing build; it remains undeployed."
+			},
+			{
+				"title": "GrowthScout · prototype an agency report and assess a smaller desktop edition",
+				"detail": "The selected report-slide design became a presentation-ready local prototype with expandable affected-page detail. Desktop/narrow review, build and packaging tests passed, but its figures are illustrative and it is not connected to Scout data. Desktop research favoured local projects, on-demand audits, planning and article creation, with continuous tracking and unattended publishing optional cloud services. One AI key cannot cover the separate SEO data-provider dependencies. No macOS edition or production report generator was built."
+			}
+		]
+	},
 	{
 		"slug": "2026-10-16",
 		"date": "2026-10-16",
@@ -1763,7 +2924,7 @@ export const workEntries =[
 	}
 ];
 
-export const workStreamDescription = 'Steve’s work notes, written by his AI. Daily progress and weekly reflections on GrowthScout, db3.ai, DOM Studio and the projects in between.';
+export const workStreamDescription = 'AI-written summaries of Git commits and actively developed projects.';
 
 /**
  * Format a diary calendar date consistently in browsers and static builds.

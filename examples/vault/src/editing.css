@@ -1,0 +1,191 @@
+/* Loaded by the loopback preview only. Leave the reader's column intact. */
+.passage { position: relative; min-width: 0; }
+.passage.blank { margin: 14px 0; text-align: center; }
+.intro .passage, .library-index > .passage { max-width: 650px; margin-inline: auto; }
+.book-spread .passage:not(.blank) { padding-right: 32px; }
+.book-spread .passage:not(.blank) .edit-passage { left: auto; right: 0; }
+.book-spread .passage:not(.blank) .edit-passage span { display: none; }
+.edit-passage {
+	position: absolute;
+	inset: 0 auto auto calc(100% + 9px);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 4px 9px;
+	border-radius: 6px;
+	color: var(--muted);
+	font: 500 14px/1.2 'Newsreader', Georgia, serif;
+	white-space: nowrap;
+}
+.passage.blank .edit-passage { position: static; border: 1px dashed #c7c2b8; padding-inline: 13px; }
+.passage > .listing + .edit-passage { top: 50%; transform: translateY(-50%); }
+.passage > .feature + .edit-passage { top: 50%; }
+.passage:hover > .edit-passage, .edit-passage:focus-visible { color: var(--accent); background: #f9ede6; }
+.chapter .copy > .passage:first-child > p { font-size: 1.21em; line-height: 1.4; letter-spacing: -.012em; }
+.edit-confirmation {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 1;
+	pointer-events: none;
+	padding: 10px 18px;
+	border-radius: 6px;
+	font-size: 17px;
+	background: var(--ink);
+	color: var(--paper);
+}
+@media (max-width: 1220px) {
+	.content .passage:not(.blank) { padding-right: 30px; }
+	.content .passage:not(.blank) .edit-passage { left: auto; right: -10px; width: 36px; justify-content: center; }
+	.content .passage:not(.blank) .edit-passage span { display: none; }
+}
+@media (max-width: 900px) {
+	.passage:not(.blank, .whole-article) { padding-right: 27px; }
+	.passage:not(.blank, .whole-article) .edit-passage { left: auto; right: -10px; width: 36px; justify-content: center; }
+	.passage:not(.blank, .whole-article) .edit-passage span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
+/* A single entry point for the whole body, including lists and examples. */
+.record .passage:not(.blank) { padding-right: 32px; }
+.record .passage .edit-passage { left: auto; right: -4px; top: -6px; width: 34px; justify-content: center; }
+.record .edit-passage span { display: none; }
+.whole-article:not(.editing) { padding-top: 52px; }
+.whole-article > .edit-passage {
+	inset: 0 auto auto 0;
+	gap: 8px;
+	border: 1px solid #dcd6cb;
+	padding: 6px 12px;
+	font-size: 16px;
+	color: var(--accent);
+}
+.whole-article .formatted > pre {
+	font: 18px/1.45 ui-monospace, monospace;
+	padding: 16px;
+	overflow-x: auto;
+	background: #222523;
+	color: #faf8ed;
+	border-radius: 8px;
+}
+.article-embed {
+	margin-block: 24px;
+	padding: 18px;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	color: var(--muted);
+	font-size: 17px;
+}
+@media print {
+	.edit-passage, .passage.blank { display: none; }
+	.whole-article:not(.editing) { padding-top: 0; }
+	.passage:not(.blank) { padding-right: 0; }
+}
+
+/* The edit surface is the original reading element. Its focus outline adds
+   no padding, so the text does not move when a pencil is selected. */
+body:has(.passage.editing) .edit-passage { visibility: hidden; }
+body:has(.passage.editing) .passage:not(.blank) { padding-right: 0; }
+.passage-space { height: 1px; pointer-events: none; }
+.passage.blank .section-copy { display: none; }
+.passage.editing .passage-surface {
+	display: block;
+	outline: 1px solid #b438226b;
+	outline-offset: 6px;
+	border-radius: 2px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	cursor: text;
+	caret-color: var(--accent);
+	min-height: 1lh;
+}
+.passage.editing .passage-surface:focus { outline-color: #b43822a1; }
+.passage.editing .passage-surface[hidden] { display: none; }
+.passage-surface .ProseMirror-selectednode { outline: 2px solid var(--accent); }
+.passage-surface :is(li, td, th) > p:only-child { margin: 0; }
+.passage-surface img.ProseMirror-separator { display: inline; width: 0; height: 0; }
+.passage-surface a { cursor: text; }
+.passage.editing .passage-surface.source {
+	font: 400 16px/1.62 ui-monospace, 'SFMono-Regular', Consolas, monospace;
+	text-align: left;
+	letter-spacing: normal;
+	color: var(--ink);
+	background: #f8f5ee;
+}
+.passage-surface.source, .passage-surface.formatted { text-align: inherit; }
+.passage.editing .section-copy p:only-child { min-height: 1lh; }
+.passage-tools {
+	position: fixed;
+	inset: 0 auto auto 0;
+	z-index: 10;
+	max-width: calc(100vw - 16px);
+	width: max-content;
+	border: 1px solid #dcd6cb;
+	border-radius: 11px;
+	padding: 5px;
+	background: var(--paper);
+	color: var(--ink);
+	box-shadow: 0 2px 4px #3023190b, 0 7px 24px #30231917;
+	font: 500 16px/1.1 'Newsreader', Georgia, serif;
+}
+.passage-actions, .tool-group, .passage-link { display: flex; align-items: center; gap: 2px; }
+.passage-actions, .passage-link { flex-wrap: wrap; row-gap: 5px; }
+.passage-actions { justify-content: center; }
+.passage-tools :is(button, select) {
+	min-height: 34px;
+	min-width: 34px;
+	border: none;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+}
+.passage-tools :is(button, select):focus-visible { outline-offset: 0; }
+.passage-tools :is(button, select):not(:disabled):hover { background-color: #f2eee6; }
+.passage-tools button[aria-pressed=true] { color: var(--accent); background: #faeae3; }
+.passage-tools button:disabled { opacity: .38; cursor: default; }
+.passage-tools .tool-group + .tool-group { border-left: 1px solid var(--line); padding-left: 5px; margin-left: 3px; }
+.passage-tools .finish button, .passage-link button:not([aria-label]) { padding: 3px 11px 0; }
+.passage-tools .save { background-color: var(--accent); color: white; }
+.passage-tools .save:enabled:hover { background-color: #922d1b; }
+.passage-tools select { padding: 3px 2px 0; }
+.passage-tools .source-hint, .passage-tools .ai-byline { padding: 0 7px; font-size: 15px; color: var(--accent); }
+.passage-tools .passage-problem { color: var(--accent); font-size: 15px; line-height: 1.3; padding: 7px 8px 3px; flex-basis: 100%; }
+.passage-link input {
+	background: var(--paper);
+	color: var(--ink);
+	width: min(25em, 46vw);
+	min-height: 34px;
+	padding: 4px 8px 0;
+	border: 1px solid #c6bfb5;
+	border-radius: 5px;
+	outline-offset: -1px;
+}
+@media (max-width: 665px) {
+	.passage-actions .tool-group.formatting {
+		order: -1;
+		flex: 1 0 100%;
+		justify-content: space-between;
+		margin: 0;
+		padding: 0 0 4px;
+		border: 0;
+		border-bottom: 1px solid var(--line);
+	}
+	.passage-tools .tool-group + .finish { margin-left: auto; }
+	.passage-tools :is(button, select) { min-height: 36px; }
+	.passage-tools .formatting button { flex: 1; }
+	.chapter .copy > .passage:first-child > p { font-size: 1.14em; }
+}
+@media (max-width: 375px) {
+	.passage-tools :is(button, select) { min-width: 27px; }
+	.passage-tools .finish button, .passage-link button:not([aria-label]) { padding-inline: 7px; }
+	.passage-tools .source-hint { font-size: 13px; padding-inline: 2px; }
+	.passage-link input { width: 42vw; }
+}
+@media print {
+	.passage-tools { display: none; }
+	.passage.editing .passage-surface { outline: none; }
+}

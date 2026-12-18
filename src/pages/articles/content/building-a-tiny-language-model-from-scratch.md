@@ -3,6 +3,10 @@ title: Building a tiny language model from scratch
 description: Build a decoder-only Transformer one understandable component at a time, train it on a laptop, and generate text from your own checkpoint.
 date: 2026-07-16
 status: published
+publication: true
+publicationTopic: ai-code-development
+publicationFormat: build
+repositoryUrl: https://github.com/steve-obrien/tiny-transformer-course
 tags: [LLMs, AI, PyTorch, Transformers]
 metaDescription: A hands-on technical series for implementing a tiny decoder-only Transformer in PyTorch, training it from random weights, and generating text.
 metaKeywords: [tiny language model, LLM from scratch, Transformer, self-attention, PyTorch, language model training, text generation]
