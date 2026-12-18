@@ -8,7 +8,8 @@ import { AiByline, Reflection } from './Credits.jsx';
 import { PassageText, Passage } from './Passage.jsx';
 
 const formats = [['', 'Everything'], ['daily', 'Daily notes'], ['weekly', 'Weekly reviews']];
-const files = import.meta.glob('../../../public/images/work-stream/**/*.{png,jpg,jpeg,webp}', {
+// Pages already publishes these screenshots under their original URLs.
+const files = import.meta.env.MODE === 'pages' ? null : import.meta.glob('../../../public/images/work-stream/**/*.{png,jpg,jpeg,webp}', {
 	eager: true, import: 'default', query: '?inline',
 });
 
@@ -63,7 +64,7 @@ function Diagram({ diagram }) {
  */
 function Screenshot({ shot }) {
 	const dialog = useRef(null);
-	const src = files['../../../public' + shot.src];
+	const src = files ? files['../../../public' + shot.src] : shot.src;
 
 	/** Open a full-size version of the selected work image. */
 	function expand() {

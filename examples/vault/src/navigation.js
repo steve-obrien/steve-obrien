@@ -5,6 +5,8 @@
  * @returns {boolean} Whether the server can handle direct Vault paths.
  */
 export function usesPaths(address = globalThis.location) {
+	// The Pages renderer runs without a browser. Its links must match the hydrated app.
+	if (import.meta.env?.MODE === 'pages') return true;
 	return (address?.protocol === 'https:' || address?.protocol === 'http:')
 		&& !/\.html?$/i.test(address.pathname);
 }

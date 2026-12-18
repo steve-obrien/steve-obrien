@@ -598,11 +598,11 @@ dialog::backdrop { background: #18161480; backdrop-filter: blur(6px); }
 .search-box li + li { border-top: 1px solid var(--line); }
 .empty { font-size: 20px; }
 
-footer {
+.footer-links {
 	display: flex;
 	align-items: center;
 	gap: 18px;
-	padding-block: 32px 48px;
+	padding-block: 32px;
 	border-top: 1px solid var(--line);
 	font-size: 16px;
 	color: var(--muted);
@@ -610,6 +610,20 @@ footer {
 
 footer nav { display: flex; margin-left: auto; gap: 28px; }
 .footer-name { font-weight: 590; color: var(--ink); }
+.db3-banner {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .46em;
+	padding: 22px 12px calc(22px + env(safe-area-inset-bottom));
+	background: #f6f3eb;
+	font-size: clamp(15px, 4.4vw, 19px);
+	line-height: 1.25;
+}
+.db3-banner img { width: 3.8em; height: auto; }
+.db3-banner span { padding-top: .18em; }
+.db3-banner svg { color: var(--accent); }
+.db3-banner:focus-visible { outline-offset: -4px; }
 
 @media (hover: hover) {
 	.latest h2 a:hover { color: var(--accent); }
@@ -684,9 +698,9 @@ footer nav { display: flex; margin-left: auto; gap: 28px; }
 	.search-controls { gap: 10px; padding-block: 10px; }
 	.search-controls input { font-size: 22px; }
 	dialog { margin: 4vh auto 0; max-height: 88dvh; }
-	footer { flex-wrap: wrap; justify-content: space-between; }
+	.footer-links { flex-wrap: wrap; justify-content: space-between; gap: 6px; padding-block: 18px; }
 	footer nav { margin-left: 0; width: 100%; justify-content: space-between; gap: 0; }
-	footer a { display: inline-flex; align-items: center; min-height: 44px; }
+	.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {

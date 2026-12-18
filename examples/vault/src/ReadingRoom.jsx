@@ -21,7 +21,7 @@ export function NewWriting() {
 	return (
 		<aside className="wrap new-writing" aria-label="From the archive">
 			<a href={vaultHref('#mantras')}>
-				<img src={cover} alt="" />
+				<img src={cover} alt="" loading="lazy" />
 				<div><span className="caption">{mantras.length} mantras</span><h2>{bookTitle}</h2></div>
 			</a>
 			{article && <a href={vaultHref('#articles/' + article.slug)}>

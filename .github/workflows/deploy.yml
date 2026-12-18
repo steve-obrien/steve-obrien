@@ -29,12 +29,29 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/vault/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci
+          npm ci --prefix examples/vault
 
-      - name: Build static site
+      - name: Build existing pages and public assets
         run: npm run build
+
+      - name: Verify the offline reader and render the public Vault
+        working-directory: examples/vault
+        run: |
+          npm run build
+          npm run test:library
+          npm run test:sites
+          npm run build:pages
+          npm run test:pages
+
+      - name: Verify the private manuscript stays out of the final site
+        run: npm run check:brain-book-build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

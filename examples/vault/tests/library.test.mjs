@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -207,6 +208,14 @@ function checkExcerpts() {
 	}
 }
 
+/** The db3 cover has a fixed paper tile, including for readers in dark mode. */
+async function checkDb3Contrast() {
+	const svg = await readFile(new URL('../src/images/db3.svg', import.meta.url), 'utf8');
+	assert.doesNotMatch(svg, /prefers-color-scheme/);
+	assert.match(svg, /<g fill="#111825"/);
+	assert.match(svg, /<path fill="#ff3b30"/);
+}
+
 /** The tab portrait must work when the standalone reader has no access to the source folder. */
 async function checkFavicon() {
 	const html = await readFile(new URL('../Steve-OBrien-Vault.html', import.meta.url), 'utf8');
@@ -220,7 +229,8 @@ async function checkFavicon() {
 async function checkExclusions() {
 	const html = await readFile(new URL('../Steve-OBrien-Vault.html', import.meta.url), 'utf8');
 	const drafts = new URL('../writing/ai-drafts/', import.meta.url);
-	for (const name of await readdir(drafts)) {
+	// The author's private comparison drafts are deliberately absent from the public repository.
+	for (const name of existsSync(drafts) ? await readdir(drafts) : []) {
 		if (!name.endsWith('.md')) continue;
 		const text = await readFile(new URL(name, drafts), 'utf8');
 		assert.ok(!html.includes(text.trim().split('\n')[0]), name);
@@ -447,6 +457,7 @@ function isWork(section) {
 test('Published article set, lessons, examples and draft exclusion', checkArticles);
 test('Latest shows the three current projects above the full Vault gallery', checkHome);
 test('The db3 cover opens Steve’s reflection before the direct product link', checkDb3Story);
+test('The db3 cover keeps dark lettering and a red 3 in both colour schemes', checkDb3Contrast);
 test('The standalone favicon uses Steve’s avatar', checkFavicon);
 test('Writing shows both book covers and destinations', checkWriting);
 test('In Extremis includes the three official releases and all 24 track links', checkReleases);

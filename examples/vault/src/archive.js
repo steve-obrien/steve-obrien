@@ -26,6 +26,7 @@ import cloud from './images/cloud-overview.png';
 import visibility from './images/ai-visibility.jpg';
 
 export const site = 'https://steve-obrien.com';
+export const mailingList = 'https://steve-98.kit.com/4b5ef441c9';
 export const linkedin = 'https://www.linkedin.com/in/stevenaobrien/';
 const published = new Map();
 for (const article of listedArticles) published.set(article.slug, article);
@@ -108,7 +109,7 @@ export const intelligence = {
 	title: 'Human, Artificial and Future Intelligence',
 	image: book,
 	alt: 'Cover mock-up of Intelligence by Steve O’Brien',
-	action: ['Follow the book', 'https://steve-98.kit.com/4b5ef441c9'],
+	action: ['Follow the book', mailingList],
 	related: 'defining-intelligence',
 };
 const bookLink = { kind: intelligence.kind, title: intelligence.title, href: '#brains/' + intelligence.id };
@@ -322,7 +323,7 @@ export const pages = [
 		items: [
 			{ ...contact, kind: 'Product & engineering', title: 'Get in touch', href: linkedin, label: 'Contact Steve on LinkedIn' },
 			{ kind: 'Experience', title: 'CV', href: site + '/cv' },
-			{ kind: 'Services', title: 'Software and AI development', href: site + '/#work-with-me' },
+			{ kind: 'Services', title: 'Software and AI development', href: site + '/ai-development' },
 			{ kind: 'Current work', title: 'db3.ai, GrowthScout and Flex Digital', href: '#now' },
 			{ kind: 'Examples', title: 'Selected projects', href: '#projects' },
 		],

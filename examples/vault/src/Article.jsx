@@ -25,7 +25,7 @@ function Video({ id, title }) {
 		<figure className="article-video">
 			{open && <iframe src={'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1'}
 				title={title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />}
-			{!open && typeof window !== 'undefined' && window.location.protocol !== 'file:' &&
+			{!open && (import.meta.env.MODE === 'pages' || typeof window !== 'undefined' && window.location.protocol !== 'file:') &&
 				<button type="button" onClick={play}><PlayCircle size={30} /> Play video</button>}
 			<figcaption><a href={link}>{title} on YouTube <ArrowUpRight size={17} /></a></figcaption>
 		</figure>

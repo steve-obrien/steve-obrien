@@ -41,10 +41,13 @@ async function excludeDrafts(id) {
 	return status === 'published' ? null : 'export default "";';
 }
 
-export default defineConfig({
-	build: {
-		outDir: 'dist/client',
-	},
+/** Use shared, cacheable artwork on the website and embedded assets for the portable reader. */
+export default defineConfig(({ mode, isSsrBuild }) => ({
+	build: mode === 'pages' ? {
+		outDir: isSsrBuild ? 'dist/render' : 'dist/pages',
+		assetsDir: 'vault-assets',
+		assetsInlineLimit: 0,
+	} : { outDir: 'dist/client' },
 	// Warm the lazy editor's ProseMirror imports at startup so the first
 	// click on Edit cannot trigger a dependency refresh in the reading tab.
 	optimizeDeps: {
@@ -62,6 +65,6 @@ export default defineConfig({
 		{ name: 'vault-offline-reader', configureServer: serveStandalone },
 		{ name: 'vault-public-articles', enforce: 'pre', load: excludeDrafts },
 		react(),
-		viteSingleFile(),
+		mode !== 'pages' && viteSingleFile(),
 	],
-});
+}));

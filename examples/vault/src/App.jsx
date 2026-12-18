@@ -7,13 +7,14 @@ import { EnvelopeSimple } from '@phosphor-icons/react/dist/csr/EnvelopeSimple';
 import { MagnifyingGlass } from '@phosphor-icons/react/dist/csr/MagnifyingGlass';
 import { X } from '@phosphor-icons/react/dist/csr/X';
 import { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown';
-import { collections, currentWork, newIcon, pages, site, linkedin } from './archive.js';
+import { collections, currentWork, newIcon, pages, site, linkedin, mailingList } from './archive.js';
 import { library, mantraExcerpt, workSection } from './library.js';
 import { AiByline, Reflection } from './Credits.jsx';
 import { PassageText, Passage, restorePassage, SectionNote } from './Passage.jsx';
 import { ReadingRoom, NewWriting } from './ReadingRoom.jsx';
 import { CompanyHistory, Discography } from './History.jsx';
 import handwrittenName from './images/steve-obrien.svg';
+import db3Wordmark from './images/db3-wordmark.svg';
 import signature from './images/sig.png';
 import notes from '../writing/sections.json';
 
@@ -74,6 +75,7 @@ for (const result of searchable) {
 
 // Old bookmarks go to the original writing or media, without a second retelling.
 const formerRoutes = new Map([
+	['work-with-me', 'work'],
 	['music/musician', 'mantras/the-session-musician'],
 	['music/inexrock', 'music/in-extremis'],
 	['brains/why-brains', 'brains'],
@@ -101,7 +103,9 @@ function entryUrl(section, item) {
  * @returns {{ section: object, item?: object, filters: URLSearchParams }} Active section, story and filters.
  */
 export function readRoute(address = window.location) {
-	const pathname = usesPaths(address) ? address.pathname.replace(/^\/|\/+$/g, '') : '';
+	const pathname = usesPaths(address)
+		? address.pathname.replace(/(?:\/index)?\.html?$/i, '').replace(/^\/|\/+$/g, '')
+		: '';
 	const [fragment, query] = address.hash.slice(1).split('?');
 	const requested = pathname || fragment.replace(/\/+$/, '');
 	const path = formerRoutes.get(requested) || requested;
@@ -185,7 +189,7 @@ function Masthead({ section, openSearch }) {
 				<a className="name" href={vaultHref('#vault')} aria-label="Steve O’Brien, home">
 					<img src={handwrittenName} width="936" height="320" alt="Steve O’Brien" />
 				</a>
-				<a className="utility" href={site + '/#follow'} aria-label="Mailing list">
+				<a className="utility" href={mailingList} aria-label="Mailing list">
 					<EnvelopeSimple size={22} aria-hidden="true" />
 					<span>Mailing list</span>
 				</a>
@@ -213,7 +217,7 @@ function ProjectCover({ project }) {
 		<a href={vaultHref(project.href)} className={'cover venture ' + project.id}>
 			<picture>
 				{project.panorama && <source media="(min-aspect-ratio: 1/1)" srcSet={project.panorama} />}
-				<img src={project.cover} width="1536" height="1024" alt="" />
+				<img src={project.cover} width="1536" height="1024" loading={project.panorama ? 'eager' : 'lazy'} alt="" />
 			</picture>
 			<div className="venture-label">
 				<img className="brand" src={project.logo} alt="" />
@@ -261,7 +265,7 @@ export function VaultGrid() {
 	for (const section of collections) {
 		covers.push(
 			<a key={section.id} className={'cover ' + section.id} href={vaultHref('#' + section.id)}>
-				<img src={section.cover} alt="" />
+				<img src={section.cover} loading="lazy" alt="" />
 				<span className="cover-title">{section.title}</span>
 				<ArrowRight className="cover-arrow" size={34} weight="light" aria-hidden="true" />
 			</a>,
@@ -283,7 +287,7 @@ export function VaultGrid() {
 					{covers}
 					<a className="cover company-cover" href={vaultHref('#about/' + newIcon.id)}>
 						<span className="caption">Past work · 2006–2026</span>
-						<img src={newIcon.logo} alt="" />
+						<img src={newIcon.logo} alt="" loading="lazy" />
 						<span className="cover-title">{newIcon.title}</span>
 						<ArrowRight className="cover-arrow" size={34} weight="light" aria-hidden="true" />
 					</a>
@@ -297,7 +301,7 @@ export function VaultGrid() {
 					<PassageText>{featuredMantra.summary}</PassageText>
 				</Passage>
 				<a className="text-link" href={vaultHref(featuredMantra.href)}>{featuredMantra.kind} <Direction href={featuredMantra.href} /></a>
-				<img className="signature" src={signature} alt="Steve" />
+				<img className="signature" src={signature} alt="Steve" loading="lazy" />
 			</section>
 		</>
 	);
@@ -545,10 +549,11 @@ function Search({ dialogRef }) {
 
 /**
  * Support browser history and direct URLs even when the whole site is one file.
+ * @param {{initialRoute?: ReturnType<typeof readRoute>}} props Page selected by the static renderer.
  * @returns {JSX.Element} The active location with shared navigation and search.
  */
-export function App() {
-	const [{ section, item, filters }, setRoute] = useState(readRoute);
+export function App({ initialRoute }) {
+	const [{ section, item, filters }, setRoute] = useState(initialRoute || readRoute);
 	const dialog = useRef(null);
 	const main = useRef(null);
 	const previous = useRef(null);
@@ -596,6 +601,10 @@ export function App() {
 	/** Start each piece at the top, restoring the reader's place in long indexes. */
 	function presentPage() {
 		document.title = (item || section).title + ' — Steve O’Brien';
+		if (import.meta.env.MODE === 'pages') {
+			const path = section === home ? '/' : '/' + section.id + (item ? '/' + item.id : '');
+			document.querySelector('link[rel="canonical"]').href = site + path;
+		}
 		const last = previous.current;
 		previous.current = { section, item };
 		if (last?.section === section && last.item === item) return;
@@ -625,17 +634,24 @@ export function App() {
 					: section === writing || library.includes(section) ? <ReadingRoom key={item?.id || section.id} section={section} item={item} filters={filters} />
 					: item ? <Story key={item.id} section={section} item={item} /> : <Collection section={section} />}
 			</main>
-			<footer className="wrap">
-				<a className="footer-name" href={vaultHref('#vault')}>Steve O’Brien</a>
-				<span>Bristol, UK</span>
-				<nav aria-label="Elsewhere">
-					<a href={vaultHref('#articles')}>Articles</a>
-					<a href={vaultHref('#mantras')}>Mantras</a>
-					<a href={vaultHref('#work-stream')}>Work stream</a>
-					<a href={site + '/cv'}>CV</a>
-					<a href="https://github.com/steve-obrien">GitHub</a>
-					<a href={linkedin}>LinkedIn</a>
-				</nav>
+			<footer>
+				<div className="footer-links wrap">
+					<a className="footer-name" href={vaultHref('#vault')}>Steve O’Brien</a>
+					<span>Bristol, UK</span>
+					<nav aria-label="Elsewhere">
+						<a href={vaultHref('#articles')}>Articles</a>
+						<a href={vaultHref('#mantras')}>Mantras</a>
+						<a href={vaultHref('#work-stream')}>Work stream</a>
+						<a href={site + '/cv'}>CV</a>
+						<a href="https://github.com/steve-obrien">GitHub</a>
+						<a href={linkedin}>LinkedIn</a>
+					</nav>
+				</div>
+				<a className="db3-banner" href="https://db3.ai/">
+					<span>Build and host your site with</span>
+					<img src={db3Wordmark} width="72" height="22" alt="db3.ai" />
+					<ArrowUpRight size={16} aria-hidden="true" />
+				</a>
 			</footer>
 			<Search dialogRef={dialog} />
 		</>
