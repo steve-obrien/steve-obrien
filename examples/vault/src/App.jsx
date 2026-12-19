@@ -5,12 +5,16 @@ import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
 import { ArrowUpRight } from '@phosphor-icons/react/dist/csr/ArrowUpRight';
 import { EnvelopeSimple } from '@phosphor-icons/react/dist/csr/EnvelopeSimple';
 import { MagnifyingGlass } from '@phosphor-icons/react/dist/csr/MagnifyingGlass';
+import { Pause } from '@phosphor-icons/react/dist/csr/Pause';
+import { Play } from '@phosphor-icons/react/dist/csr/Play';
+import { Terminal } from '@phosphor-icons/react/dist/csr/Terminal';
 import { X } from '@phosphor-icons/react/dist/csr/X';
 import { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown';
 import { collections, currentWork, newIcon, pages, site, linkedin, mailingList } from './archive.js';
 import { library, mantraExcerpt, workSection } from './library.js';
 import { AiByline, Reflection } from './Credits.jsx';
 import { PassageText, Passage, restorePassage, SectionNote } from './Passage.jsx';
+import { letterMarkdown } from './markdown.js';
 import { Books, ReadingRoom, NewWriting } from './ReadingRoom.jsx';
 import { CompanyHistory, Discography } from './History.jsx';
 import handwrittenName from './images/steve-obrien.svg';
@@ -78,8 +82,14 @@ for (const section of [...collections, ...library, ...pages]) {
 // Compute the text index once. The full work stream is much larger than the
 // introductory pages and would otherwise be normalised on every key press.
 for (const result of searchable) {
-	result.subject = normalise([result.title, result.alias, result.kind].join(' '));
-	result.description = normalise([result.summary, ...(result.body || [])].join(' '));
+	const subjects = [result.title, result.alias, result.kind, result.letter?.title];
+	const descriptions = [result.summary, ...(result.body || [])];
+	for (const block of [...(result.roles || []), ...(result.layers || [])]) {
+		subjects.push(block.title);
+		descriptions.push(notes[block.slug]);
+	}
+	result.subject = normalise(subjects.join(' '));
+	result.description = normalise(descriptions.join(' '));
 }
 
 // Old bookmarks go to the original writing or media, without a second retelling.
@@ -217,59 +227,99 @@ function Masthead({ section, openSearch }) {
 }
 
 /**
+ * Keep the promise and deployment command still while the sign-off changes.
+ * The link retains one accessible name throughout the animation.
+ * @param {{project: object, paused: boolean}} props Platform and playback choice.
+ * @returns {JSX.Element} Headline and supporting lines for the full-screen cover.
+ */
+function PlatformPitch({ project, paused }) {
+	const [index, setIndex] = useState(0);
+
+	/** Switch sign-offs between fades without a timer or background updates. */
+	function advance() {
+		setIndex((index + 1) % project.signoffs.length);
+	}
+
+	return (
+		<div className="venture-label">
+			<span className="platform-brand"><img className="brand" src={project.logo} alt="" />{project.title}</span>
+			<h2 className="cover-title">{project.kind}.</h2>
+			<p>{project.buildLine} <span>{project.hostingLine}</span></p>
+			<span className="deploy-link">
+				<Terminal size="1.15em" aria-hidden="true" />
+				<code>db3 deploy</code>
+				<Direction href={project.href} size="1.2em" />
+			</span>
+			<span className="sr-only">{project.signoffs.join(' ')}</span>
+			<span aria-hidden="true" className="pitch-signoff" data-paused={paused} onAnimationIteration={advance}>
+				{project.signoffs[index]}
+			</span>
+		</div>
+	);
+}
+
+/**
  * Let the browser choose the illustrated composition before downloading it.
  * The mark, heading and description remain legible and selectable at any size.
- * @param {{project: object}} props Current work with an optional wide illustration.
+ * @param {{project: object, paused?: boolean}} props Current work and optional pause state.
  * @returns {JSX.Element} A single link to the Vault story or the project's own site.
  */
-function ProjectCover({ project }) {
+function ProjectCover({ project, paused = false }) {
 	return (
 		<a href={vaultHref(project.href)} className={'cover venture ' + project.id}>
 			<picture>
 				{project.panorama && <source media="(min-aspect-ratio: 1/1)" srcSet={project.panorama} />}
 				<img src={project.cover} width="1536" height="1024" loading={project.panorama ? 'eager' : 'lazy'} alt="" />
 			</picture>
-			<div className="venture-label">
-				<img className="brand" src={project.logo} alt="" />
-				<h3 className="cover-title">{project.title}</h3>
-				<p>{project.line}{project.panorama && <Direction href={project.href} size="1em" />}</p>
-				{project.credit && <span className="venture-credit">{project.credit}</span>}
-			</div>
-			{!project.panorama && <ArrowUpRight className="cover-arrow" size={31} weight="light" aria-hidden="true" />}
+			{project.panorama ? <PlatformPitch project={project} paused={paused} /> : (
+				<>
+					<div className="venture-label">
+						<img className="brand" src={project.logo} alt="" />
+						<h2 className="cover-title">{project.title}</h2>
+						<p>{project.line}</p>
+						{project.credit && <span className="venture-credit">{project.credit}</span>}
+					</div>
+					<ArrowUpRight className="cover-arrow" size={31} weight="light" aria-hidden="true" />
+				</>
+			)}
 		</a>
 	);
 }
 
 /**
- * Feature db3.ai across the opening screen, then group the marketing projects
- * under their own heading before the archive begins.
- * @returns {JSX.Element} Current work with a link to all active projects.
+ * Feature db3.ai across the opening screen, followed directly by the other projects.
+ * @returns {JSX.Element} Featured project followed by the marketing covers.
  */
 function Latest() {
 	const [platform, ...marketing] = currentWork;
+	const [paused, setPaused] = useState(false);
+	const Control = paused ? Play : Pause;
 	const covers = [];
 	for (const project of marketing) covers.push(<ProjectCover key={project.id} project={project} />);
+
+	/** Keep the playback control independent of the cover’s navigation link. */
+	function toggleSignoff() {
+		setPaused(!paused);
+	}
+
 	return (
 		<>
-			<section className="latest" aria-labelledby="now-heading">
-				<header className="wrap">
-					<span className="caption">Latest</span>
-					<h2 id="now-heading"><a href={vaultHref('#projects')}>What I’m working on <Direction href="#projects" size={32} /></a></h2>
-				</header>
-				<ProjectCover project={platform} />
+			<section className="latest" aria-label="Featured project">
+				<ProjectCover project={platform} paused={paused} />
+				<button className="pitch-toggle" type="button" onClick={toggleSignoff}
+					aria-label={paused ? 'Resume db3 taglines' : 'Pause db3 taglines'}>
+					<Control size={17} weight="fill" aria-hidden="true" />
+				</button>
 			</section>
-			<section className="marketing wrap" aria-labelledby="marketing-heading">
-				<h2 id="marketing-heading">Marketing</h2>
-				<div className="ventures">{covers}</div>
-			</section>
+			<div className="wrap ventures">{covers}</div>
 		</>
 	);
 }
 
 /**
- * Keep the original picture gallery together beneath the current work.
- * The New Icon story sits with the other archived projects.
- * @returns {JSX.Element} Latest, the Vault, new writing and a sourced mantra.
+ * Feature both books with the current projects, ahead of the original
+ * picture gallery and the latest pieces from the archive.
+ * @returns {JSX.Element} Projects, books, the Vault and a sourced mantra.
  */
 export function VaultGrid() {
 	const covers = [];
@@ -287,6 +337,9 @@ export function VaultGrid() {
 		<>
 			<h1 className="sr-only">Steve O’Brien</h1>
 			<Latest />
+			<div className="wrap home-books">
+				<Books />
+			</div>
 			<section className="wrap vault" aria-labelledby="vault-heading">
 				<div className="vault-divider" aria-hidden="true">
 					<svg viewBox="0 0 62 12" width="62" height="12" fill="none">
@@ -455,6 +508,35 @@ function Album({ photos, source }) {
 }
 
 /**
+ * Keep each description editable independently of its heading and connectors.
+ * @param {{title: string, slug: string, icon: React.ElementType}} block A role or application layer.
+ * @returns {JSX.Element} One labelled block in the diagram.
+ */
+function softwareBlock({ title, slug, icon: Icon }) {
+	return (
+		<li key={slug}>
+			<h3><Icon size={24} aria-hidden="true" />{title}</h3>
+			<SectionNote slug={slug} subject={title + ' description'} />
+		</li>
+	);
+}
+
+/**
+ * Connect the four roles to the reader’s app, db3 Cloud and db3 Framework.
+ * @param {{title: string, roles: object[], layers: object[]}} props Diagram in reading order.
+ * @returns {JSX.Element} Team, application and platform.
+ */
+function SoftwareTeam({ title, roles, layers }) {
+	return (
+		<section className="software-team" aria-labelledby="software-team-heading">
+			<h2 id="software-team-heading">{title}</h2>
+			<ul className="team-roles">{roles.map(softwareBlock)}</ul>
+			<ol className="team-layers">{layers.map(softwareBlock)}</ol>
+		</section>
+	);
+}
+
+/**
  * Present media and source links without filling the page with a biography
  * or an invented first-person account. Only attributed excerpts go here.
  * @param {{section: object, item: object}} props Owning section and chosen piece.
@@ -463,6 +545,8 @@ function Album({ photos, source }) {
 export function Story({ section, item }) {
 	const related = entries.get(item.related);
 	const excerpt = item.excerpt;
+	const noteSlug = section.id + '/' + item.id;
+	const note = <SectionNote slug={noteSlug} subject={item.noteSubject} renderer={item.letter ? letterMarkdown : undefined} />;
 	const media = item.photos
 		? <Album photos={item.photos} source={item.action[1]} />
 		: item.image && <img className="story-image" src={item.image} alt={item.alt} />;
@@ -482,12 +566,19 @@ export function Story({ section, item }) {
 				<h1>{item.wordmark
 					? <img className="wordmark" src={item.wordmark} alt={item.title} />
 					: <>{item.logo && <img className="brand" alt="" src={item.logo} />}{item.title}</>}</h1>
-				<div className="caption">{item.kind}</div>
+				{!item.roles && <div className="caption">{item.kind}</div>}
 			</header>
+			{item.roles && <SoftwareTeam title={item.kind} roles={item.roles} layers={item.layers} />}
 			{item.releases && <Discography records={item.releases} />}
 			{!item.imageAfterText && media}
 			<div className="prose">
-				<SectionNote slug={section.id + '/' + item.id} subject={item.noteSubject} />
+				{item.letter && notes[noteSlug] ? (
+					<section className="project-letter" aria-labelledby="letter-heading">
+						<h2 id="letter-heading">{item.letter.title}</h2>
+						<p className="letter-byline">{item.letter.author}</p>
+						{note}
+					</section>
+				) : note}
 				{item.milestones && <CompanyHistory company={item} />}
 				{excerpt && <Passage source={excerpt.sourceField} text={excerpt.summary} label="Edit mantra excerpt">
 					<figure className="reflection">

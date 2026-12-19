@@ -1,19 +1,18 @@
-/* Shared navigation and the three small, live selections below the gallery. */
+/* Shared navigation and the two recent entries below the gallery. */
 .main-nav > button { display: none; }
 #personal { display: contents; }
 .new-writing {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	border-block: 1px solid var(--line);
 	margin-top: clamp(40px, 5vw, 80px);
 	padding-block: clamp(24px, 2.6vw, 40px);
 }
-.new-writing a { display: flex; align-items: center; gap: 21px; padding-inline: clamp(20px, 3vw, 54px); }
+.new-writing a { display: flex; align-items: center; padding-inline: clamp(20px, 3vw, 54px); }
 .new-writing a:first-child { padding-left: 0; }
 .new-writing a:last-child { padding-right: 0; }
 .new-writing a + a { border-left: 1px solid var(--line); }
 .new-writing h2 { margin-top: 9px; font-size: clamp(24px, 2.4vw, 37px); }
-.new-writing img { width: clamp(52px, 5vw, 77px); aspect-ratio: 2 / 3; box-shadow: 1px 3px 5px #23201b26; }
 .new-writing .caption { display: block; font-size: 11px; }
 .library-index, .contents-page, .reader, .work-index { margin: clamp(24px, 3.4vw, 62px) auto clamp(66px, 8vw, 118px); }
 .shelf-heading {
@@ -47,7 +46,7 @@
 .project-link svg, .project-index .shelf-heading svg { color: var(--accent); }
 .project-index .shelf-heading nav a { display: inline-flex; align-items: center; gap: 8px; }
 .project-link p { font-size: clamp(17px, 1.65vw, 20px); line-height: 1.3; text-wrap: pretty; }
-.project-credit { display: block; margin-top: 6px; font-size: 16px; color: var(--muted); }
+.project-credit { display: block; margin-top: 6px; font-size: 16px; color: var(--muted); text-wrap: balance; }
 .project-index h3 { margin: 0; }
 
 /* Two covers at the same printed height, with the title and link below. */
@@ -58,7 +57,11 @@
 	margin-top: clamp(26px, 2.8vw, 40px);
 }
 .book-feature, .book-details { display: flex; flex-direction: column; }
-.book-feature { gap: clamp(21px, 2vw, 30px); }
+.book-feature {
+	--binding: linear-gradient(135deg, #f6f0e4, #ede5d5 74%, #e7decc);
+	gap: clamp(21px, 2vw, 30px);
+}
+.book-feature:has(.hardback) { --binding: linear-gradient(135deg, #ebeee9, #dae3e1 74%, #d2dcda); }
 .book-details { flex: 1; align-items: flex-start; }
 .book-stage {
 	position: relative;
@@ -68,9 +71,8 @@
 	width: 100%;
 	aspect-ratio: 1.36;
 	border-radius: 8px;
-	background: linear-gradient(135deg, #f6f0e4, #ede5d5 74%, #e7decc);
+	background: var(--binding);
 }
-.book-stage.hardback { background: linear-gradient(135deg, #ebeee9, #dae3e1 74%, #d2dcda); }
 .jacket {
 	height: auto;
 	border-radius: 2px 4px 4px 2px;
@@ -91,6 +93,26 @@
 }
 .book-feature .text-link { margin-top: auto; font-size: 19px; }
 .books + .shelf-subhead { margin-top: clamp(32px, 3.8vw, 58px); }
+
+/* Place the title beside each cover so both books fit one row beneath the projects. */
+.home-books .books { gap: var(--gap); margin-top: 0; }
+.home-books .book-feature {
+	container-type: inline-size;
+	flex-direction: row;
+	align-items: center;
+	gap: 0;
+	background: var(--binding);
+	border-radius: clamp(8px, .85vw, 14px);
+}
+.home-books .book-stage { width: 39%; aspect-ratio: .84; background: none; }
+.home-books .book-details { padding: 5cqw 5cqw 4cqw 0; min-width: 0; }
+.home-books .book-feature h2 { font-size: clamp(23px, 6.8cqw, 47px); margin: 2.2cqw 0 1cqw; }
+.home-books .book-feature .caption { font-size: clamp(10px, 2.05cqw, 12px); letter-spacing: .065em; }
+.home-books .book-feature .text-link { font-size: clamp(16px, 3.45cqw, 20px); }
+@container (max-width: 320px) {
+	.home-books .book-feature .caption { letter-spacing: .015em; }
+	.home-books .book-feature .text-link { font-size: 14.5px; gap: 4px; }
+}
 .book-spread {
 	display: grid;
 	grid-template-columns: 32% minmax(0, 1fr);
@@ -275,7 +297,7 @@
 	.copy .work-diagram { width: 980px; margin-inline: -135px; }
 }
 @media (max-width: 900px) {
-	.new-writing a { padding-inline: 18px; gap: 16px; }
+	.new-writing a { padding-inline: 18px; }
 	.new-writing h2 { font-size: 24px; }
 	.main-nav { gap: 24px; }
 	.main-nav a { font-size: 18px; }
@@ -297,7 +319,6 @@
 	.new-writing a { padding: 22px 0; }
 	.new-writing a + a { border-left: 0; border-top: 1px solid var(--line); }
 	.new-writing h2 { font-size: 27px; }
-	.new-writing img { width: 55px; }
 	.shelf-heading { display: block; padding-bottom: 4px; }
 	.shelf-heading nav { gap: clamp(18px, 7vw, 32px); }
 	.shelf-heading nav a { font-size: 17px; }

@@ -15,6 +15,8 @@ export function readerLink(href) {
 
 // Both the reader and the inline preview use these rules. Raw HTML remains text.
 export const markdown = new MarkdownIt({ html: false, linkify: true, typographer: true });
+// Original letters keep the author’s punctuation, including straight apostrophes.
+export const letterMarkdown = new MarkdownIt({ html: false, linkify: true });
 
 /**
  * Keep local article and mantra links inside the Vault. Adjust the rendered
@@ -34,3 +36,4 @@ function openLink(tokens, index, options, env, renderer) {
 	return renderer.renderToken(tokens, index, options);
 }
 markdown.renderer.rules.link_open = openLink;
+letterMarkdown.renderer.rules.link_open = openLink;

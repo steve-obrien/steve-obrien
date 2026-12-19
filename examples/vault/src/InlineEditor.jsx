@@ -59,7 +59,7 @@ function anchorTools(target, bar, space) {
  * @param {object} props Mounted element, immutable source location and saved value.
  * @returns {JSX.Element} In-place editor and controls for the active format.
  */
-export default function InlineEditor({ id, tag: Tag, className, source, original, label, dismiss, wrapper, renderPreview }) {
+export default function InlineEditor({ id, tag: Tag, className, source, original, label, dismiss, wrapper, renderPreview, renderer = markdown }) {
 	const target = useRef(null);
 	const rendered = useRef(null);
 	const space = useRef(null);
@@ -229,7 +229,7 @@ export default function InlineEditor({ id, tag: Tag, className, source, original
 			<Tag key={mode} hidden={preview} className={className} ref={target} />
 			{preview && (renderPreview
 				? <Tag className={className} ref={rendered}>{renderPreview(draft)}</Tag>
-				: <Tag className={className} ref={rendered} dangerouslySetInnerHTML={{ __html: markdown.render(draft) }} />)}
+				: <Tag className={className} ref={rendered} dangerouslySetInnerHTML={{ __html: renderer.render(draft) }} />)}
 			{createPortal(
 				<div ref={bar} className="passage-tools" role="group" aria-label={label}>
 					<EditorTools editor={preview ? null : editor} rich={rich} mode={preview ? 'preview' : mode} setMode={changeMode}

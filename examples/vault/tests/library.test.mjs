@@ -31,7 +31,7 @@ after(close);
 
 const { library, listedArticles, articles, readerLink, workText } = await vite.ssrLoadModule('/src/library.js');
 const { collections, currentWork, pages } = await vite.ssrLoadModule('/src/archive.js');
-const { markdown } = await vite.ssrLoadModule('/src/markdown.js');
+const { markdown, letterMarkdown } = await vite.ssrLoadModule('/src/markdown.js');
 const { ReadingRoom, NewWriting } = await vite.ssrLoadModule('/src/ReadingRoom.jsx');
 const { Discography, CompanyHistory } = await vite.ssrLoadModule('/src/History.jsx');
 const { readRoute, Story, VaultGrid, ProjectIndex } = await vite.ssrLoadModule('/src/App.jsx');
@@ -80,17 +80,32 @@ function checkWriting() {
 function checkHome() {
 	const html = renderToStaticMarkup(createElement(VaultGrid));
 	const [latest, gallery] = html.split('id="vault-heading"');
-	assert.ok(latest.includes('Latest') && latest.includes('What I’m working on'));
-	const [opening, marketing] = latest.split('id="marketing-heading"');
+	assert.doesNotMatch(latest, /Latest|What I’m working on|now-heading|marketing-heading|>Marketing</);
+	const [opening, projects] = latest.split('class="wrap ventures"');
+	const [marketing, books] = projects.split('class="wrap home-books"');
 	assert.equal(opening.match(/class="cover venture /g)?.length, 1);
 	assert.ok(opening.includes('class="cover venture db3"'));
 	assert.ok(opening.includes('srcSet="' + currentWork[0].panorama + '"'));
-	assert.ok(marketing.includes('>Marketing</h2>'));
+	assert.ok(opening.includes('<h2 class="cover-title">Your AI software team.</h2>'));
+	assert.ok(opening.includes('Build, secure and scale your apps. <span>On our servers or yours.</span>'));
+	assert.ok(opening.includes('<code>db3 deploy</code>'));
+	assert.ok(opening.includes('<span class="sr-only">Vibe coding for grown-ups. An AI infrastructure platform for builders.</span>'));
+	assert.ok(opening.includes('aria-label="Pause db3 taglines"'));
+	assert.doesNotMatch(opening, /Build an app with AI|Run it with AI|Secure it with AI/);
 	assert.ok(marketing.includes('class="cover venture growthscout"'));
 	assert.ok(marketing.includes('A search engine marketing expert AI'));
 	assert.ok(marketing.includes('Built with db3.ai'));
 	assert.ok(marketing.includes('class="cover venture flex"'));
 	assert.ok(marketing.includes('Digital marketing for construction and home improvement'));
+	assert.doesNotMatch(books, />Books<\/h[1-6]>/);
+	assert.ok(books.includes('aria-label="Books"'));
+	assert.equal(books.match(/<h2>/g)?.length, 2);
+	assert.equal(books.match(/class="book-feature"/g)?.length, 2);
+	assert.ok(books.includes('href="#mantras"') && books.includes('Building teams &amp; companies'));
+	assert.ok(books.includes('href="#brains/intelligence"') && books.includes('Human, Artificial and Future Intelligence'));
+	const recent = gallery.split('aria-label="From the archive"')[1].split('</aside>')[0];
+	assert.ok(recent.includes('href="#articles/') && recent.includes('href="#work-stream/'));
+	assert.ok(!recent.includes('href="#mantras"'));
 	assert.equal(latest.match(/class="cover venture /g)?.length, 3);
 	assert.deepEqual(Array.from(currentWork, projectHref), ['#ai/db3', 'https://growthscout.io/', 'https://flex-digital.net/']);
 	/** Compare the public destinations independently of their visual treatment. */
@@ -102,8 +117,12 @@ function checkHome() {
 		const link = latest.split('href="' + project.href + '"')[1]?.split('</a>')[0];
 		assert.ok(link?.includes('src="' + project.cover + '"'), project.title + ' illustration');
 		assert.ok(link.includes('src="' + renderToStaticMarkup(project.logo) + '"'), project.title + ' mark');
-		assert.ok(link.includes('class="cover-title">' + project.title + '</h3>'));
-		assert.ok(link.includes('<p>' + renderToStaticMarkup(project.line)));
+		if (project.panorama) {
+			assert.ok(link.includes('class="platform-brand"') && link.includes('>' + project.title + '</span>'));
+		} else {
+			assert.ok(link.includes('<h2 class="cover-title">' + project.title + '</h2>'));
+		}
+		assert.ok(link.includes(renderToStaticMarkup(project.buildLine || project.line)));
 		images.add(project.cover);
 	}
 	assert.equal(images.size, 3);
@@ -127,12 +146,56 @@ function checkDb3Story() {
 	const item = section.items.find(matchesStory);
 	const html = renderToStaticMarkup(createElement(Story, { section, item }));
 	assert.ok(html.includes('class="wordmark"') && html.includes('alt="db3.ai"'));
+	assert.equal(item.kind, currentWork[0].kind);
+	assert.ok(html.includes(renderToStaticMarkup(item.kind)));
 	assert.ok(html.includes('href="' + item.reflection.href + '"') && html.includes('Steve · Later reflection'));
 	const quote = html.indexOf(renderToStaticMarkup(item.reflection.comment.quote));
+	const start = html.indexOf('class="software-team"');
+	const end = html.indexOf('</section>', start);
+	assert.ok(start > 0 && end > start && end < quote);
+	const team = html.slice(start, end);
+	assert.ok(team.includes('<h2 id="software-team-heading">Your AI software team</h2>'));
+	assert.doesNotMatch(team, /team-portrait|<img|ai-byline|Written by Steve’s AI/);
+	const blocks = [...item.roles, ...item.layers];
+	const titles = [
+		'AI Developer', 'AI Test Engineer', 'AI DevOps Engineer', 'AI Security Engineer',
+		'Your app', 'db3 Cloud', 'db3 Framework',
+	];
+	assert.equal(item.roles.length, 4);
+	assert.equal(blocks.length, titles.length);
+	const roles = team.indexOf('<ul class="team-roles">');
+	const layers = team.indexOf('<ol class="team-layers">');
+	assert.ok(roles > 0 && layers > roles);
+	const fields = new Set(['ai/db3']);
+	let previous = roles;
+	for (const [index, title] of titles.entries()) {
+		const { slug } = blocks[index];
+		const heading = team.indexOf(title + '</h3>');
+		assert.ok(heading > previous, title);
+		assert.equal(heading < layers, index < item.roles.length, title);
+		assert.ok(!fields.has(slug) && typeof notes[slug] === 'string', slug);
+		fields.add(slug);
+		if (notes[slug]) {
+			const copy = '</h3><div class="section-copy">' + markdown.render(notes[slug]) + '</div>';
+			assert.ok(team.startsWith(title + copy, heading), slug);
+		}
+		previous = heading;
+	}
+	const letter = html.slice(end, html.indexOf('class="reflection"'));
+	assert.equal(typeof notes['ai/db3'], 'string');
+	if (notes['ai/db3']) {
+		assert.ok(letter.includes('<h2 id="letter-heading">What is Db3?</h2>'));
+		assert.ok(letter.includes('<p class="letter-byline">Steve O’Brien</p>'));
+		assert.ok(letter.includes(letterMarkdown.render(notes['ai/db3'])));
+		assert.equal(letterMarkdown.render("you'd"), "<p>you'd</p>\n");
+		assert.doesNotMatch(letter, /ai-byline|Edited with AI|Written by Steve’s AI/);
+	} else {
+		assert.ok(!letter.includes('letter-heading'));
+	}
 	const visit = html.indexOf('href="https://db3.ai/"');
 	assert.ok(quote >= 0 && visit > quote && html.indexOf('class="story-image"') > visit);
-	assert.ok(html.includes('Visit db3.ai') && html.includes('db3 Cloud · AI work notes'));
-	assert.equal(typeof notes['ai/db3'], 'string');
+	assert.ok(!html.includes('product-overview'));
+	assert.ok(html.includes('href="https://db3.ai/">Build your app with db3.ai') && html.includes('db3 Cloud · AI work notes'));
 }
 
 /** Ensure the official band records stay linked, complete and independent of the photo carousel. */
@@ -197,6 +260,8 @@ function checkProjects() {
 		assert.ok(active.includes('href="' + href + '"'), href);
 	}
 	assert.ok(active.includes('A search engine marketing expert AI') && active.includes('Built with db3.ai'));
+	assert.ok(active.includes(renderToStaticMarkup(currentWork[0].line)));
+	assert.ok(active.includes(renderToStaticMarkup(currentWork[0].credit)));
 	assert.ok(active.includes('Building teams &amp; companies') && active.includes('Human, Artificial and Future Intelligence'));
 	assert.ok(archive.includes('#projects/chalkboard') && archive.includes('#about/new-icon'));
 	assert.equal(readRoute(new URL('https://steve-obrien.com/#now')).section.id, 'projects');
@@ -471,9 +536,9 @@ function isWork(section) {
 }
 
 test('Published article set, lessons, examples and draft exclusion', checkArticles);
-test('Latest shows the three current projects above the full Vault gallery', checkHome);
+test('The home page opens on db3, then the other projects, both books and the Vault gallery', checkHome);
 test('Projects lists the three active ventures and both books before past work', checkProjects);
-test('The db3 cover opens Steve’s reflection before the direct product link', checkDb3Story);
+test('The db3 diagram connects the team to the app, Cloud and Framework before Steve’s reflection', checkDb3Story);
 test('The db3 cover keeps dark lettering and a red 3 in both colour schemes', checkDb3Contrast);
 test('The standalone favicon uses Steve’s avatar', checkFavicon);
 test('Writing shows both book covers and destinations', checkWriting);

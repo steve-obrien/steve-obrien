@@ -1,5 +1,12 @@
 import { getChildArticles, listedArticles, mantraExcerpt, workEntries } from './library.js';
 import { releases } from './releases.js';
+import { AppWindow } from '@phosphor-icons/react/dist/csr/AppWindow';
+import { Cloud } from '@phosphor-icons/react/dist/csr/Cloud';
+import { Code } from '@phosphor-icons/react/dist/csr/Code';
+import { GitBranch } from '@phosphor-icons/react/dist/csr/GitBranch';
+import { ListChecks } from '@phosphor-icons/react/dist/csr/ListChecks';
+import { ShieldCheck } from '@phosphor-icons/react/dist/csr/ShieldCheck';
+import { StackSimple } from '@phosphor-icons/react/dist/csr/StackSimple';
 import newIconMark from './images/newicon.svg';
 import live from './images/live.jpg';
 import band from './images/in-extremis.jpg';
@@ -54,7 +61,9 @@ function articleLinks(...slugs) {
 
 const studio = {
 	title: 'db3.ai', logo: db3, href: '#ai/db3',
-	line: 'Studio, Cloud & Framework',
+	line: 'The vibe coding platform for grown-ups.',
+	credit: 'Your infrastructure. Bring it or build it.',
+	kind: 'Your AI software team',
 };
 const growthScout = {
 	title: 'GrowthScout', logo: scout, href: 'https://growthscout.io/',
@@ -67,7 +76,12 @@ const flexDigital = {
 };
 // The front page leads with the platform. The project index opens the
 // GrowthScout story before linking out to the live product.
-const platform = { ...studio, id: 'db3', cover: db3Cover, panorama: db3Panorama };
+const platform = {
+	...studio, id: 'db3', cover: db3Cover, panorama: db3Panorama,
+	buildLine: 'Build, secure and scale your apps.',
+	hostingLine: 'On our servers or yours.',
+	signoffs: ['Vibe coding for grown-ups.', 'An AI infrastructure platform for builders.'],
+};
 const scoutProject = { ...growthScout, id: 'growthscout', cover: scoutCover };
 const flexProject = { ...flexDigital, id: 'flex', cover: flexCover };
 export const currentWork = [platform, scoutProject, flexProject];
@@ -213,7 +227,7 @@ export const collections = [
 				label: 'Read the mantra',
 			},
 			...articleLinks(course, 'building-llms-from-scratch'),
-			{ ...studio, kind: 'Studio & Cloud' },
+			studio,
 			{ kind: 'Design tools', title: 'DOM Studio', href: 'https://getdom.studio/' },
 			{ kind: 'Band website', title: 'inexrock.com', href: '#music/in-extremis' },
 		],
@@ -232,16 +246,29 @@ export const collections = [
 		items: [
 			{
 				id: 'db3',
-				kind: studio.line,
+				kind: studio.kind,
+				alias: ['db3 Studio', platform.buildLine, platform.hostingLine, ...platform.signoffs, studio.line, studio.credit].join(' '),
+				roles: [
+					{ title: 'AI Developer', slug: 'ai/db3/team/developer', icon: Code },
+					{ title: 'AI Test Engineer', slug: 'ai/db3/team/test', icon: ListChecks },
+					{ title: 'AI DevOps Engineer', slug: 'ai/db3/team/devops', icon: GitBranch },
+					{ title: 'AI Security Engineer', slug: 'ai/db3/team/security', icon: ShieldCheck },
+				],
+				layers: [
+					{ title: 'Your app', slug: 'ai/db3/app', icon: AppWindow },
+					{ title: 'db3 Cloud', slug: 'ai/db3/cloud', icon: Cloud },
+					{ title: 'db3 Framework', slug: 'ai/db3/framework', icon: StackSimple },
+				],
 				title: studio.title,
 				logo: studio.logo,
 				wordmark: db3Wordmark,
 				label: 'View project',
 				...workspace,
-				noteSubject: 'db3 commentary',
+				noteSubject: 'db3 letter',
+				letter: { title: 'What is Db3?', author: 'Steve O’Brien' },
 				imageAfterText: true,
 				reflection: cloudReflection(),
-				action: ['Visit db3.ai', 'https://db3.ai/'],
+				action: ['Build your app with db3.ai', 'https://db3.ai/'],
 				source: ['db3 Cloud · AI work notes', '#work-stream?project=db3.ai+Cloud'],
 				related: 'test-engineer',
 			},

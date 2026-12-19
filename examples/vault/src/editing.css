@@ -51,6 +51,27 @@
 .record .passage .edit-passage { left: auto; right: -4px; top: -6px; width: 34px; justify-content: center; }
 .record .edit-passage span { display: none; }
 .whole-article:not(.editing) { padding-top: 52px; }
+/* Give local editors a pencil in the corner of each diagram block. */
+.software-team .passage { position: static; }
+.software-team .passage:not(.blank) { padding-right: 0; }
+.software-team .passage:not(.blank) .edit-passage {
+	inset: 6px 6px auto auto;
+	width: 30px;
+	min-height: 30px;
+	padding: 0;
+	justify-content: center;
+	color: var(--muted);
+}
+.software-team .edit-passage span { display: none; }
+.team-layers > li:not(:first-child) { padding-right: 42px; }
+.team-layers > li:first-child .passage:not(.blank) .edit-passage { color: #ddd; }
+.software-team .passage:not(.blank) .edit-passage:is(:hover, :focus-visible) {
+	background: #f9ede6;
+	color: var(--accent);
+}
+.software-team .passage.blank .edit-passage { white-space: normal; color: inherit; }
+.software-team .passage.blank .edit-passage span { display: inline; }
+.team-layers > li:first-child .passage-surface.source { color: var(--ink); }
 .whole-article > .edit-passage {
 	inset: 0 auto auto 0;
 	gap: 8px;

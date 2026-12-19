@@ -4,16 +4,15 @@ import { Robot } from '@phosphor-icons/react/dist/csr/Robot';
 import { formatWorkDate, workCredit } from './library.js';
 
 /**
- * Identify the author in words as well as visually. Compact credits are for
- * linked previews that have less room than the full report.
- * @param {{compact?: boolean}} props Whether to show the short author name.
+ * Distinguish AI writing from editorial help on a named author’s own draft.
+ * @param {{compact?: boolean, label?: string}} props Compact style and optional editorial credit.
  * @returns {JSX.Element} A visible credit that does not rely on the icon.
  */
-export function AiByline({ compact = false }) {
+export function AiByline({ compact = false, label }) {
 	return (
 		<span className={compact ? 'ai-byline compact' : 'ai-byline'}>
 			<Robot size={compact ? 20 : 26} weight="duotone" aria-hidden="true" />
-			{compact ? 'Steve’s AI' : workCredit}
+			{label ?? (compact ? 'Steve’s AI' : workCredit)}
 		</span>
 	);
 }

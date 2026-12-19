@@ -11,8 +11,7 @@ import { Article } from './Article.jsx';
 import { WorkStream } from './WorkStream.jsx';
 
 /**
- * Surface the most recent article and diary entry alongside the manuscript.
- * The picture gallery keeps its original reading order above this row.
+ * Link the latest article and diary entry below the homepage gallery.
  * @returns {JSX.Element} Direct entry points from the Vault homepage.
  */
 export function NewWriting() {
@@ -20,10 +19,6 @@ export function NewWriting() {
 	const note = workEntries[0];
 	return (
 		<aside className="wrap new-writing" aria-label="From the archive">
-			<a href={vaultHref('#mantras')}>
-				<img src={cover} alt="" loading="lazy" />
-				<div><span className="caption">{mantras.length} mantras</span><h2>{bookTitle}</h2></div>
-			</a>
 			{article && <a href={vaultHref('#articles/' + article.slug)}>
 				<div><span className="caption">Article · {formatWorkDate(article.date)}</span><h2>{article.title}</h2></div>
 			</a>}
@@ -67,8 +62,8 @@ function ArticleList() {
 }
 
 /**
- * Share the same two manuscripts, covers and reading links between Projects
- * and Writing. Each title sits one level below its containing heading.
+ * Share the two book covers and reading links across the home, Projects
+ * and Writing pages. Each title sits one level below its containing heading.
  * @param {{heading?: 'h2'|'h3'}} props Heading level for the two book titles.
  * @returns {JSX.Element} The two linked book covers and their captions.
  */
@@ -77,7 +72,7 @@ export function Books({ heading: Heading = 'h2' }) {
 		<section className="books" aria-label="Books">
 			<a className="book-feature" href={vaultHref('#mantras')}>
 				<div className="book-stage">
-					<img className="jacket" src={cover} width="1024" height="1536" alt="" />
+					<img className="jacket" src={cover} width="1024" height="1536" alt="" loading="lazy" />
 				</div>
 				<div className="book-details">
 					<span className="caption">An engineer’s perspective</span>
@@ -87,7 +82,7 @@ export function Books({ heading: Heading = 'h2' }) {
 			</a>
 			<a className="book-feature" href={vaultHref('#brains/' + intelligence.id)}>
 				<div className="book-stage hardback">
-					<img src={intelligence.image} width="1024" height="1536" alt="" />
+					<img src={intelligence.image} width="1024" height="1536" alt="" loading="lazy" />
 				</div>
 				<div className="book-details">
 					<span className="caption">{intelligence.kind}</span>

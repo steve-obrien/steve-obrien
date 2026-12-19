@@ -58,13 +58,13 @@ function loadEditor() {
  * @param {object} props Original HTML tag, text or already rendered Markdown.
  * @returns {JSX.Element} The reader's element or its editable equivalent.
  */
-export function PassageText({ as: Tag = 'p', renderPreview, ...props }) {
+export function PassageText({ as: Tag = 'p', renderPreview, renderer, ...props }) {
 	const editing = useContext(Editing);
 	const original = <Tag {...props} />;
 	if (!editing) return original;
 	return (
 		<Suspense fallback={original}>
-			<InlineEditor {...editing} tag={Tag} className={props.className} renderPreview={renderPreview} />
+			<InlineEditor {...editing} tag={Tag} className={props.className} renderPreview={renderPreview} renderer={renderer} />
 		</Suspense>
 	);
 }
@@ -126,16 +126,16 @@ function LocalPassage({ source, text, label, children }) {
 /**
  * Keep optional, personally written introductions separate from archived
  * drafts. Empty sections have no visible placeholder in the standalone file.
- * @param {{slug: string, subject?: string}} props Stable note key and optional subject.
+ * @param {{slug: string, subject?: string, renderer?: typeof markdown}} props Note key, edit label and common reader/preview renderer.
  * @returns {JSX.Element | null} Markdown note or local prompt to add one.
  */
-export function SectionNote({ slug, subject }) {
+export function SectionNote({ slug, subject, renderer = markdown }) {
 	const text = sections[slug];
 	if (text === undefined || (!text && !canEdit)) return null;
 	const label = subject ? (text ? 'Edit ' : 'Add ') + subject : text ? 'Edit section text' : 'Add text';
 	return (
 		<Passage source={{ type: 'section', slug, field: 'intro' }} text={text} label={label}>
-			<PassageText as="div" className="section-copy" dangerouslySetInnerHTML={{ __html: markdown.render(text) }} />
+			<PassageText as="div" className="section-copy" renderer={renderer} dangerouslySetInnerHTML={{ __html: renderer.render(text) }} />
 		</Passage>
 	);
 }
