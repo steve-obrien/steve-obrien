@@ -305,7 +305,9 @@ a[href^="https://flex-digital.net/"] :is(.brand, .mark) { background: #282828; p
 .db3 .venture-label {
 	--unit: min(1cqw, 1.8cqh);
 	inset: 0 48% 12% 0;
-	padding-inline: 2%;
+	padding-inline-start: 5%;
+	justify-items: start;
+	text-align: left;
 }
 .platform-brand {
 	display: flex;
@@ -324,6 +326,7 @@ a[href^="https://flex-digital.net/"] :is(.brand, .mark) { background: #282828; p
 	margin: -.09em 0 .09em;
 }
 .db3 .venture-label .cover-title {
+	text-align: inherit;
 	font-size: calc(8.1 * var(--unit));
 	max-width: 6.25em;
 	line-height: .94;
@@ -383,7 +386,13 @@ a[href^="https://flex-digital.net/"] :is(.brand, .mark) { background: #282828; p
 @media (aspect-ratio < 1/1) {
 	.latest { --print-min: 300px; }
 	.db3 picture img { object-position: 58% 20%; }
-	.db3 .venture-label { --unit: min(1.8cqw, 1.1cqh); inset: 0 0 47%; }
+	.db3 .venture-label {
+		--unit: min(1.8cqw, 1.1cqh);
+		inset: 0 0 47%;
+		padding-inline: 2%;
+		justify-items: center;
+		text-align: center;
+	}
 	.db3 .venture-label p { font-size: max(15px, 2.66 * var(--unit)); }
 	.pitch-signoff { font-size: min(4.6cqw, max(15px, 1.92 * var(--unit))); }
 }
@@ -393,7 +402,7 @@ a[href^="https://flex-digital.net/"] :is(.brand, .mark) { background: #282828; p
 	.pitch-signoff { margin-top: 8px; }
 }
 /* Leave space for the longer sign-off without shifting the command between fades. */
-@media (max-width: 820px) and (min-aspect-ratio: 1/1) {
+@media (min-aspect-ratio: 1/1) and ((max-width: 820px) or (max-height: 440px)) {
 	.db3 picture img { object-position: 40% 50%; }
 	.pitch-toggle { place-self: end end; }
 	.pitch-signoff { font-size: clamp(13px, 1.95cqw, 15px); }
