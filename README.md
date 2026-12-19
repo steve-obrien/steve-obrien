@@ -4,11 +4,11 @@
 
 I'm a technical founder and full-stack software engineer based in Bristol, UK. I've spent more than two decades working across product, architecture and code. I previously founded and led [Newicon](https://newicon.net), a product engineering and digital transformation company, for 18 years.
 
-[Website](https://steve-obrien.com) · [Writing](https://steve-obrien.com/articles) · [Projects](https://steve-obrien.com/projects) · [LinkedIn](https://www.linkedin.com/in/stevenaobrien/)
+[Website](https://steve-obrien.com) · [Writing](https://steve-obrien.com/writing) · [Projects](https://steve-obrien.com/projects) · [LinkedIn](https://www.linkedin.com/in/stevenaobrien/)
 
 ## What I'm building
 
-- **[db3.ai Framework](https://github.com/db3ai/framework)**: I'm the creator and maintainer of this open-source TypeScript application framework. It brings models, authentication, queues, storage and AI into one runtime, so developers can build on shared foundations. [Framework documentation](https://db3.ai/framework).
+- **[db3.ai Framework](https://github.com/db3ai/framework)**: I'm the creator and maintainer of this open-source TypeScript, Rust and Go application framework. It brings models, authentication, queues, storage with AI agents, and AI coders and various tools into one runtime, so developers can build on shared foundations. [Framework documentation](https://db3.ai/framework).
 - **[DOM Studio](https://getdom.studio)**: a Vue component library for building consistent interfaces, with documentation for developers and AI coding agents.
 - **[GrowthScout](https://growthscout.io)**: AI-powered search intelligence that turns evidence into practical content strategy and action.
 - **AI Test Engineer**: a project within db3.ai for running browser tests from natural-language briefs and reviewing the evidence.
