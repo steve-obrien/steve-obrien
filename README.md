@@ -8,7 +8,7 @@ I'm a technical founder and full-stack software engineer based in Bristol, UK. I
 
 ## What I'm building
 
-- ** [db3.ai AI app and infrastrcuture](https://db3.ai)**: Db3.ai is an opensource platform to make your own AI apps, as well as set up your own cluster serverless-like hosting experience for apps you make.
+- **[db3.ai AI app and infrastrcuture](https://db3.ai)**: Db3.ai is an opensource platform to make your own AI apps, as well as set up your own cluster serverless-like hosting experience for apps you make.
 - **[db3.ai Framework](https://github.com/db3ai/framework)**: I'm the creator and maintainer of this open-source TypeScript, Rust and Go application framework. It brings models, authentication, queues, storage with AI agents, and AI coders and various tools into one runtime, so developers can build on shared foundations. [Framework documentation](https://db3.ai/framework).
 - **[DOM Studio](https://getdom.studio)**: a Vue component library for building consistent interfaces, with documentation for developers and AI coding agents.
 - **[GrowthScout](https://growthscout.io)**: AI-powered search intelligence that turns evidence into practical content strategy and action.
